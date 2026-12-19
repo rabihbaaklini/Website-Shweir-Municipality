@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shweir - Ain El Sindyaneh Municipality</title>
+<meta name="claude:search" content="Bilingual Arabic and English prototype website for a Mount Lebanon municipality. Residents look up services and required documents, read news, see the council and its committees, learn about the town, browse a visitor guide of restaurants, hiking trails, activities, events and landmarks, and file a problem report. Pine-green civic design with a mountain-ridge hero; on phones it works like an Android app with a bottom tab bar.">
+<meta name="theme-color" content="#2F5B48">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine-ink:#14302A; --pine:#2F5B48; --needle:#7FA08A;
+  --stone:#F1F2EE; --paper:#FFFFFF; --slate:#56656C; --text:#1B2420;
+  --ochre:#B8822A; --line:#D8DCD5; --hero-text:#F1F2EE; --header-bg:#2F5B48;
+  --display:"Reem Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --pine-ink:#0E211C; --pine:#7FB59A; --needle:#4E7A64;
+    --stone:#151B19; --paper:#1C2421; --slate:#A3B0AA; --text:#E6EAE6;
+    --ochre:#E0A84A; --line:#2E3A35; --hero-text:#EEF1EC; --header-bg:#244537; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --pine-ink:#0E211C; --pine:#7FB59A; --needle:#4E7A64;
+  --stone:#151B19; --paper:#1C2421; --slate:#A3B0AA; --text:#E6EAE6;
+  --ochre:#E0A84A; --line:#2E3A35; --hero-text:#EEF1EC; --header-bg:#244537; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--stone);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.7}
+html[lang="ar"] body [lang="en"]{display:none}
+html[lang="en"] body [lang="ar"]{display:none}
+img,svg{max-width:100%}
+a{color:var(--pine)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--header-bg)}
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--header-bg);color:var(--hero-text);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-family:var(--display);font-size:1.05rem;line-height:1.2}
+.logo-chip{display:block;background:#FFFFFF;border-radius:10px;padding:4px 10px;flex:none}
+.logo-chip img{display:block;height:48px;width:auto}
+nav.main{margin-inline-start:auto;display:flex;gap:4px;overflow-x:auto}
+nav.main a{color:var(--hero-text);text-decoration:none;padding:8px 10px;border-radius:6px;white-space:nowrap;font-size:.95rem;opacity:.85}
+nav.main a:hover{opacity:1;background:rgba(255,255,255,.08)}
+.lang{background:none;border:1px solid rgba(255,255,255,.35);color:var(--hero-text);font:inherit;font-size:.9rem;padding:6px 12px;border-radius:999px;cursor:pointer;flex:none}
+.lang:hover{border-color:var(--ochre)}
+@media (max-width:820px){nav.main{display:none}header.site .wrap{justify-content:space-between}}
+
+/* hero */
+.hero{background:var(--header-bg);color:var(--hero-text);position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;padding-block:56px 120px}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.05;margin:0 0 18px;max-width:14ch}
+.hero p{max-width:52ch;font-size:1.15rem;margin:0;opacity:.9}
+.hero .ridge{position:absolute;inset:auto 0 0 0;width:100%;height:auto;display:block}
+.alt{font-family:var(--display);font-size:1.1rem;color:#EBC27A;margin-top:22px}
+
+/* service desk */
+.desk{margin-top:-64px;position:relative;z-index:2}
+.desk-inner{background:var(--paper);border-radius:14px;padding:28px clamp(18px,3vw,36px);box-shadow:0 18px 40px -24px rgba(20,48,42,.45);border:1px solid var(--line)}
+.desk h2{font-family:var(--display);font-size:1.6rem;margin:0 0 4px}
+.desk .sub{color:var(--slate);margin:0 0 20px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border-top:1px solid var(--line)}
+.svc{display:flex;gap:14px;padding:18px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-top:0;text-align:start;font:inherit;color:inherit;width:100%}
+.svc:hover .svc-t{color:var(--pine)}
+.svc .ico{flex:none;width:40px;height:40px;border-radius:50%;background:var(--stone);display:grid;place-items:center;color:var(--pine)}
+.svc .svc-t{display:block;margin:0;font-size:1.05rem;font-weight:600}
+.svc .svc-s{display:block;margin:2px 0 0;color:var(--slate);font-size:.95rem;line-height:1.5}
+.svc-detail{background:var(--stone);border-radius:10px;padding:18px 22px;margin-top:18px}
+.svc-detail h3{margin:0 0 6px;font-family:var(--display);font-size:1.25rem}
+.svc-detail ul{margin:6px 0 0;padding-inline-start:1.2em}
+.svc-detail .note{color:var(--slate);font-size:.9rem;margin:10px 0 0}
+
+/* sections */
+section.block{padding-block:72px 24px}
+section.block > .wrap > h2{font-family:var(--display);font-size:clamp(1.8rem,3.5vw,2.4rem);margin:0 0 6px;color:var(--pine-ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) section.block > .wrap > h2{color:var(--text)}}
+:root[data-theme="dark"] section.block > .wrap > h2{color:var(--text)}
+.lede{color:var(--slate);margin:0 0 28px;max-width:60ch}
+.sample{display:inline-block;font-size:.8rem;color:var(--ochre);border:1px solid var(--ochre);border-radius:999px;padding:0 10px;margin-inline-start:8px;vertical-align:middle}
+
+/* news */
+.news{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
+@media (max-width:820px){.news{grid-template-columns:1fr}}
+.lead-story{background:var(--pine);color:#fff;border-radius:14px;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lead-story{background:#244537}}
+:root[data-theme="dark"] .lead-story{background:#244537}
+.lead-story time{opacity:.8;font-size:.9rem}
+.lead-story h3{font-family:var(--display);font-size:1.7rem;line-height:1.3;margin:6px 0 10px}
+.lead-story p{margin:0;opacity:.92}
+.news-list{list-style:none;margin:0;padding:0}
+.news-list li{padding:16px 0;border-bottom:1px solid var(--line)}
+.news-list li:first-child{padding-top:0}
+.news-list time{color:var(--ochre);font-size:.88rem}
+.news-list h3{margin:2px 0 4px;font-size:1.08rem;font-weight:600}
+.news-list p{margin:0;color:var(--slate);font-size:.95rem;line-height:1.55}
+
+/* council */
+.mayor{display:flex;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:28px;max-width:560px}
+.avatar{flex:none;width:88px;height:88px;border-radius:50%;background:var(--stone);border:2px dashed var(--needle);display:grid;place-items:center;color:var(--slate);font-size:.75rem;text-align:center;line-height:1.2}
+.mayor b{display:block;font-size:1.15rem}
+.mayor span{color:var(--slate)}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.avatar.has-photo{border:2px solid var(--needle);overflow:hidden}
+.committees{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.table-scroll{overflow-x:auto}
+.committees th,.committees td{text-align:start;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.committees thead th{background:var(--stone);font-weight:600;font-size:.92rem;color:var(--slate)}
+.committees tbody tr:last-child td{border-bottom:0}
+.committees td:first-child{font-weight:600;min-width:180px}
+.chair{color:var(--pine);font-weight:600}
+.members{color:var(--text)}
+
+/* town */
+.town{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+@media (max-width:820px){.town{grid-template-columns:1fr}}
+.town p{margin:0 0 16px;max-width:62ch}
+.facts{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 22px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--slate)}
+.facts dd{margin:0;font-weight:600;text-align:end}
+.places{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;padding:0;list-style:none}
+.places li{display:flex}
+.places button{font:inherit;font-size:.95rem;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.places button::after{content:"←";color:var(--pine);font-size:.9em}
+html[dir="ltr"] .places button::after{content:"→"}
+.places button:hover{border-color:var(--pine);color:var(--pine)}
+
+/* app tab bar (phones) */
+.tabbar{display:none}
+@media (max-width:820px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  header.site .wrap{min-height:60px}
+  .logo-chip img{height:40px}
+  .hero .wrap{padding-block:32px 96px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0 0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -6px 18px -12px rgba(20,48,42,.4)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:6px 2px;color:var(--slate);text-decoration:none;font-size:.72rem;line-height:1.2;text-align:center}
+  .tabbar a svg{width:24px;height:24px}
+  .tabbar a.on{color:var(--pine);font-weight:600}
+  .tabbar a.on svg{background:var(--stone);border-radius:999px;padding:2px 14px;box-sizing:content-box}
+  footer{margin-top:40px}
+}
+
+/* visit */
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:0 0 36px}
+.mark{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mark .yr{color:var(--ochre);font-weight:600;font-size:.9rem}
+.mark h3{margin:2px 0 6px;font-size:1.08rem;font-weight:600}
+.mark p{margin:0;color:var(--slate);font-size:.95rem;line-height:1.55}
+.vtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.vtab{font:inherit;font-size:.95rem;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--text);cursor:pointer}
+.vtab[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vtab[aria-pressed="true"]{color:#0E211C}}
+:root[data-theme="dark"] .vtab[aria-pressed="true"]{color:#0E211C}
+.vtab .n{opacity:.7;margin-inline-start:6px}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.vcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.vcard h3{margin:0;font-size:1.08rem;font-weight:600}
+.vcard p{margin:0;color:var(--slate);font-size:.95rem;line-height:1.55}
+.vcard .tag{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);color:var(--pine);font-size:.88rem;font-weight:600}
+.maplinks{margin-top:32px}
+.maplinks h3{font-family:var(--display);font-size:1.25rem;margin:0 0 10px}
+.maplinks ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.maplinks a{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;font-size:.95rem}
+.maplinks a:hover{border-color:var(--pine)}
+
+/* form */
+.report{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px}
+@media (max-width:700px){.report{grid-template-columns:1fr}}
+.report .full{grid-column:1/-1}
+.report label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.report input,.report select,.report textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--stone);color:var(--text)}
+.report textarea{min-height:120px;resize:vertical}
+.btn{background:var(--pine);color:#fff;border:0;font:inherit;font-weight:600;padding:12px 24px;border-radius:8px;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0E211C}}
+:root[data-theme="dark"] .btn{color:#0E211C}
+.btn:hover{filter:brightness(1.08)}
+.confirm{grid-column:1/-1;background:var(--stone);border-inline-start:4px solid var(--pine);padding:14px 18px;border-radius:6px;display:none}
+.confirm.show{display:block}
+.err{color:#B3261E;font-size:.9rem;margin:6px 0 0;display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#F2B8B5}}
+
+/* footer */
+footer{background:var(--pine-ink);color:var(--hero-text);margin-top:80px;padding-block:44px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+footer h3{font-family:var(--display);font-size:1.15rem;margin:0 0 8px}
+footer p{margin:0;opacity:.85;line-height:1.8}
+footer .fine{margin-top:32px;opacity:.6;font-size:.85rem}
+footer details.versions{margin-top:20px;font-size:.85rem;opacity:.85}
+footer details.versions summary{cursor:pointer;font-weight:600}
+footer details.versions{display:none}
+html.show-versions footer details.versions{display:block}
+footer details.versions ol{margin:8px 0 0;padding-inline-start:1.4em;line-height:1.8}
+footer details.versions li b{font-weight:600;color:#EBC27A}
+
+/* christmas edition */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+.xmas{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(235,194,122,.55);color:#F6E7C8;border-radius:999px;padding:6px 18px;font-family:var(--display);font-size:1.05rem}
+.xmas .star{color:#EBC27A;font-size:1.1rem}
+#snowBtn[aria-pressed="true"]{border-color:#EBC27A}
+@media (max-width:820px){#snowBtn .lbl{display:none}}
+/* v1.8 council cards */
+.csearch{margin:0 0 14px}
+.csearch input{width:100%;max-width:420px;font:inherit;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--text)}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;align-items:start}
+.cmt{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.cmt summary{list-style:none;cursor:pointer;padding:12px 16px;padding-inline-end:44px;display:flex;flex-direction:column;gap:2px;position:relative;min-height:44px}
+.cmt summary::-webkit-details-marker{display:none}
+.cmt summary::after{content:"+";position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);color:var(--pine);font-size:1.4rem;line-height:1}
+.cmt[open] summary::after{content:"\2212"}
+.cmt .cn{font-weight:600}
+.cmt .cc{color:var(--pine);font-size:.92rem}
+.cmt .cm{padding:0 16px 14px;font-size:.95rem}
+.cmt .cm b{display:block;color:var(--slate);font-weight:600;font-size:.85rem}
+.cnone{color:var(--slate)}
+/* end-css-1 */
+/* v1.9 visit swipe */
+.vcard .tagrow{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vcard .tagrow .tag{margin:0;padding:0;border:0}
+.maplink{font-size:.85rem;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.maplink:hover{border-color:var(--pine)}
+@media (max-width:820px){
+  .marks,.vcards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1 * clamp(16px,4vw,32px));padding:2px clamp(16px,4vw,32px) 10px;scrollbar-width:none}
+  .marks::-webkit-scrollbar,.vcards::-webkit-scrollbar{display:none}
+  .marks>*,.vcards>*{flex:0 0 82%;scroll-snap-align:center}
+  .marks{margin-bottom:24px}
+  .vtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * clamp(16px,4vw,32px));padding-inline:clamp(16px,4vw,32px)}
+  .vtab{white-space:nowrap;flex:none}
+}
+/* end-css-2 */
+/* v1.10 report on demand */
+.report[hidden]{display:none}
+#openReport{min-height:48px}
+/* end-css-3 */
+/* v1.11 services tiles */
+.svc-detail{grid-column:1/-1;margin:8px 0 12px}
+.svc[aria-expanded="true"] .svc-t{color:var(--pine)}
+@media (max-width:820px){
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc{flex-direction:column;gap:8px;padding:14px 8px}
+}
+/* end-css-4 */
+/* v1.12 news + town */
+.news-list summary{list-style:none;cursor:pointer;position:relative;padding-inline-end:30px}
+.news-list summary::-webkit-details-marker{display:none}
+.news-list summary::after{content:"+";position:absolute;inset-inline-end:0;top:.15em;color:var(--pine);font-size:1.3rem;line-height:1}
+.news-list details[open] summary::after{content:"\2212"}
+.news-list details p{margin-top:6px}
+.more{margin:0 0 16px}
+.more summary{cursor:pointer;color:var(--pine);font-weight:600;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary{display:none}
+@media (max-width:820px){
+  .lead-story{min-height:0;padding:24px}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;padding:0;background:none;border:0}
+  .facts div{flex-direction:column;gap:0;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  .facts div:last-child{border-bottom:1px solid var(--line)}
+  .facts dt{font-size:.8rem}
+  .facts dd{text-align:start}
+  .town{gap:20px}
+}
+/* end-css-5 */
+/* v1.13 spacing + back to top */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.totop{position:fixed;inset-inline-end:16px;bottom:24px;z-index:19;width:44px;height:44px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:1.3rem;box-shadow:0 6px 16px -6px rgba(20,48,42,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+@media (max-width:820px){
+  section.block{padding-block:40px 8px}
+  .lede{margin-bottom:18px}
+  .hero .wrap{padding-block:24px 84px}
+  .hero h1{font-size:clamp(2.3rem,11vw,3.2rem)}
+  .totop{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  footer{margin-top:24px}
+}
+/* end-css-6 */
+/* v1.14 social – liquid glass */
+section.social{position:relative;overflow:hidden;margin-top:48px;padding-block:56px;color:#fff;background:radial-gradient(55% 75% at 12% 18%,rgba(224,168,74,.6),transparent 62%),radial-gradient(45% 65% at 88% 25%,rgba(190,52,40,.5),transparent 62%),radial-gradient(70% 90% at 50% 115%,rgba(127,181,154,.65),transparent 60%),#14302A}
+section.social > .wrap > h2{color:#fff}
+.social .lede{color:rgba(255,255,255,.82)}
+.glass-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gcard{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:24px;text-decoration:none;color:#fff;background:linear-gradient(140deg,rgba(255,255,255,.24),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.12),0 24px 44px -22px rgba(0,0,0,.6);transition:transform .25s,box-shadow .25s}
+.gcard::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.32),rgba(255,255,255,0) 38%);pointer-events:none}
+.gcard:hover,.gcard:focus-visible{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 30px 50px -22px rgba(0,0,0,.7)}
+.gcard img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.gcard .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-inline:4px;font-size:.8rem;opacity:.85}
+.gcard h3{margin:0;padding-inline:4px;font-size:1.05rem;line-height:1.4}
+.gcard p{margin:0;padding:0 4px 4px;font-size:.92rem;line-height:1.5;opacity:.85}
+.follow{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.gbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.gbtn:hover{background:rgba(255,255,255,.22)}
+.gbtn small{font-weight:400;opacity:.8}
+.snap{margin:14px 0 0;font-size:.8rem;opacity:.7}
+@media (max-width:820px){
+  section.social{margin-top:32px;padding-block:40px}
+  .glass-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * clamp(16px,4vw,32px));padding:4px clamp(16px,4vw,32px) 14px;scrollbar-width:none}
+  .glass-grid::-webkit-scrollbar{display:none}
+  .glass-grid>*{flex:0 0 78%;scroll-snap-align:center}
+}
+@media (prefers-reduced-motion:reduce){.gcard{transition:none}.gcard:hover{transform:none}}
+.gcard .txt{margin:0;padding:0 4px 6px;font-size:.95rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gcard .ph{aspect-ratio:1;border-radius:16px;background:linear-gradient(100deg,rgba(255,255,255,.07) 30%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.07) 70%);background-size:200% 100%;animation:shim 1.6s linear infinite}
+.gcard.sk{pointer-events:none}
+.gcard .ln{height:12px;margin:6px 4px 0;border-radius:6px;background:rgba(255,255,255,.16)}
+.gcard .ln.s{width:60%;margin-bottom:8px}
+@keyframes shim{to{background-position:-200% 0}}
+.fbrow{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:28px;align-items:start}
+.fbrow .follow{flex-direction:column;align-items:flex-start;margin-top:0}
+.gframe{position:relative;padding:10px;border-radius:24px;background:linear-gradient(140deg,rgba(255,255,255,.24),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 24px 44px -22px rgba(0,0,0,.6)}
+.gframe iframe{display:block;width:100%;max-width:500px;margin-inline:auto;border:0;border-radius:16px;background:#fff;overflow:hidden}
+.fbph{display:grid;gap:10px;padding:6px}
+.fbph .ph:last-child{aspect-ratio:16/7}
+@media (max-width:820px){.fbrow{grid-template-columns:minmax(0,1fr)}.fbrow .follow{flex-direction:row}}
+/* end-css-social */
+/* v1.20 news feature + story */
+.lead-story.feature{padding:0;overflow:hidden;justify-content:flex-start;min-height:0}
+.lead-story .cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.lead-story .lead-body{padding:22px 26px 26px}
+.readbtn{margin-top:16px;min-height:44px;font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 20px;cursor:pointer}
+.readbtn:hover{background:rgba(255,255,255,.24)}
+.sample-note{margin:0 0 10px;font-size:.82rem;color:var(--ochre)}
+.story{margin-top:28px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,40px)}
+.story-meta{margin:0;color:var(--slate);font-size:.9rem}
+.story-head h3{font-family:var(--display);font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.3;margin:6px 0 8px;color:var(--text)}
+.story-dek{margin:0 0 18px;color:var(--pine);font-weight:600;font-size:1.1rem}
+.story-en{margin:-8px 0 18px;color:var(--slate);font-size:.9rem}
+.story-body{max-width:72ch;font-size:1.05rem;line-height:1.9}
+.story-body p{margin:0 0 1em}
+.story-body blockquote{margin:0 0 1.2em;padding-inline-start:18px;border-inline-start:3px solid var(--ochre)}
+.story-body blockquote p{margin:0 0 .8em}
+.gal-title{font-family:var(--display);font-size:1.3rem;margin:28px 0 12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.shot{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:zoom-in}
+.shot img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;transition:transform .2s}
+.shot:hover img{transform:scale(1.02)}
+.shot .cap{font-size:.85rem;color:var(--slate);line-height:1.4}
+.story-close{margin-top:24px}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(8,14,12,.92);display:grid;place-items:center;padding:56px 12px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%}
+.lb img{max-width:min(92vw,1600px);max-height:78vh;object-fit:contain;border-radius:8px}
+.lb figcaption{color:#eee;font-size:.95rem;text-align:center}
+.lb-x{position:absolute;top:10px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:2rem;cursor:pointer}
+.lb-p{inset-inline-start:10px}.lb-n{inset-inline-end:10px}
+@media (max-width:820px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lb-nav{top:auto;bottom:14px;transform:none}}
+/* v1.24 desktop layout: news + social */
+.lead-story h3{font-family:var(--body);font-weight:700;font-size:clamp(1.35rem,2.1vw,1.85rem);line-height:1.4}
+@media (min-width:821px){
+  .news{grid-template-columns:minmax(0,1fr);gap:22px}
+  .lead-story.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:400px}
+  .lead-story.feature .cover{height:100%;min-height:400px;aspect-ratio:auto}
+  .lead-story.feature .lead-body{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:40px 44px}
+  .news .sample-note{margin:0 0 10px}
+  .news .news-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .news .news-list li,.news .news-list li:first-child{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  section.social > .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:1fr auto auto auto auto 1fr;grid-template-areas:". frame" "h frame" "l frame" "f frame" "n frame" ". frame";column-gap:56px}
+  section.social .fbrow{display:contents}
+  section.social > .wrap > h2{grid-area:h;font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:10px}
+  section.social .lede{grid-area:l;max-width:40ch;font-size:1.1rem;margin-bottom:24px}
+  section.social .gframe{grid-area:frame}
+  section.social .follow{grid-area:f;flex-direction:column;align-items:stretch;max-width:380px;gap:12px}
+  section.social .gbtn{justify-content:space-between;padding:12px 22px;font-size:1.05rem}
+  section.social .snap{grid-area:n;max-width:40ch}
+}
+</style>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Home">
+      <span class="logo-chip"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMwIDE3MCAxMTEwIDc2MCIgd2lkdGg9IjExMTAiIGhlaWdodD0iNzYwIj4KPHRpdGxlPtio2YTYr9mK2Kkg2LbZh9mI2LEg2KfZhNi02YjZitixINmI2LnZitmGINin2YTYs9mG2K/Zitin2YbYqTwvdGl0bGU+CjxwYXRoIGZpbGw9IiMxYTFhMWEiIGQ9Ik03MjQuMjggMjUwLjU2UTcyMS40IDI1MC41NiA3MTkuMzU5OTk5OTk5OTk5OSAyNDguNTE5OTk5OTk5OTk5OThRNzE3LjMxOTk5OTk5OTk5OTkgMjQ2LjQ4IDcxNy4zMTk5OTk5OTk5OTk5IDI0My42UTcxNy4zMTk5OTk5OTk5OTk5IDI0MC43MiA3MTkuMzU5OTk5OTk5OTk5OSAyMzguNjhRNzIxLjQgMjM2LjY0IDcyNC4yOCAyMzYuNjRRNzI3LjE2IDIzNi42NCA3MjkuMTk5OTk5OTk5OTk5OSAyMzguNjhRNzMxLjIzOTk5OTk5OTk5OTkgMjQwLjcyIDczMS4yMzk5OTk5OTk5OTk5IDI0My42UTczMS4yMzk5OTk5OTk5OTk5IDI0Ni40OCA3MjkuMTk5OTk5OTk5OTk5OSAyNDguNTE5OTk5OTk5OTk5OThRNzI3LjE2IDI1MC41NiA3MjQuMjggMjUwLjU2Wk03MjQuMjggMjcwLjk2UTcyMS40IDI3MC45NiA3MTkuMzU5OTk5OTk5OTk5OSAyNjguOTE5OTk5OTk5OTk5OTZRNzE3LjMxOTk5OTk5OTk5OTkgMjY2Ljg4IDcxNy4zMTk5OTk5OTk5OTk5IDI2NC4wUTcxNy4zMTk5OTk5OTk5OTk5IDI2MS4xMiA3MTkuMzU5OTk5OTk5OTk5OSAyNTkuMDgwMDAwMDAwMDAwMDRRNzIxLjQgMjU3LjA0IDcyNC4yOCAyNTcuMDRRNzI3LjE2IDI1Ny4wNCA3MjkuMTk5OTk5OTk5OTk5OSAyNTkuMDgwMDAwMDAwMDAwMDRRNzMxLjIzOTk5OTk5OTk5OTkgMjYxLjEyIDczMS4yMzk5OTk5OTk5OTk5IDI2NC4wUTczMS4yMzk5OTk5OTk5OTk5IDI2Ni44OCA3MjkuMTk5OTk5OTk5OTk5OSAyNjguOTE5OTk5OTk5OTk5OTZRNzI3LjE2IDI3MC45NiA3MjQuMjggMjcwLjk2Wk03MzIuNTYgMzE4LjAgNzQwLjM1OTk5OTk5OTk5OTkgMzA0LjQ0SDc2NC4wVjMxOC4wWk03NDcuMDc5OTk5OTk5OTk5OSAzMTguMFYyOTQuMEg3NTIuMzU5OTk5OTk5OTk5OVYzMTguMFpNNzM4LjY4IDI3Ny44VjI2My43Nkw3NTIuMzU5OTk5OTk5OTk5OSAyNTcuNjRWMjcxLjA4UTc1MS4yOCAyNzMuMCA3NDkuMDYgMjc0LjVRNzQ2LjgzOTk5OTk5OTk5OTkgMjc2LjAgNzQ0LjA3OTk5OTk5OTk5OTkgMjc2Ljg0MDAwMDAwMDAwMDAzUTc0MS4zMTk5OTk5OTk5OTk5IDI3Ny42OCA3MzguNjggMjc3LjhaTTczOC42OCAyNjAuODhWMjI1LjBMNzUyLjM1OTk5OTk5OTk5OTkgMjIyLjBWMjU0Ljc2Wk03NTIuMzU5OTk5OTk5OTk5OSAyOTkuMTYgNzMzLjY0IDI4MC40NFE3MzUuMTk5OTk5OTk5OTk5OSAyODAuNDQgNzM3LjgzOTk5OTk5OTk5OTkgMjgwLjM4UTc0MC40Nzk5OTk5OTk5OTk5IDI4MC4zMiA3NDMuMzU5OTk5OTk5OTk5OSAyNzkuNzhRNzQ2LjI0IDI3OS4yNCA3NDguNyAyNzcuOThRNzUxLjE2IDI3Ni43MiA3NTIuMzU5OTk5OTk5OTk5OSAyNzQuNDRaTTczMy42NCAzMTguMFE3MjguNDc5OTk5OTk5OTk5OSAzMTguMCA3MjQuMjE5OTk5OTk5OTk5OSAzMTUuNDhRNzE5Ljk1OTk5OTk5OTk5OTkgMzEyLjk2IDcxNy4zNzk5OTk5OTk5OTk5IDMwOC42NFE3MTQuOCAzMDQuMzIgNzE0LjggMjk5LjE2UTcxNC44IDI5NC4wIDcxNy4zNzk5OTk5OTk5OTk5IDI4OS43NFE3MTkuOTU5OTk5OTk5OTk5OSAyODUuNDggNzI0LjIxOTk5OTk5OTk5OTkgMjgyLjk2MDAwMDAwMDAwMDA0UTcyOC40Nzk5OTk5OTk5OTk5IDI4MC40NCA3MzMuNjQgMjgwLjQ0UTczOC44IDI4MC40NCA3NDMuMDYgMjgyLjk2MDAwMDAwMDAwMDA0UTc0Ny4zMTk5OTk5OTk5OTk5IDI4NS40OCA3NDkuODM5OTk5OTk5OTk5OSAyODkuNzRRNzUyLjM1OTk5OTk5OTk5OTkgMjk0LjAgNzUyLjM1OTk5OTk5OTk5OTkgMjk5LjE2UTc1Mi4zNTk5OTk5OTk5OTk5IDMwNC4zMiA3NDkuODM5OTk5OTk5OTk5OSAzMDguNjRRNzQ3LjMxOTk5OTk5OTk5OTkgMzEyLjk2IDc0My4wNiAzMTUuNDhRNzM4LjggMzE4LjAgNzMzLjY0IDMxOC4wWk03MzMuNjQgMzA0LjQ0UTczNS44IDMwNC40NCA3MzcuMyAzMDIuOTRRNzM4LjggMzAxLjQ0IDczOC44IDI5OS4xNlE3MzguOCAyOTcuMCA3MzcuMyAyOTUuNVE3MzUuOCAyOTQuMCA3MzMuNjQgMjk0LjBRNzMxLjQ3OTk5OTk5OTk5OTkgMjk0LjAgNzI5LjkxOTk5OTk5OTk5OTggMjk1LjVRNzI4LjM1OTk5OTk5OTk5OTkgMjk3LjAgNzI4LjM1OTk5OTk5OTk5OTkgMjk5LjE2UTcyOC4zNTk5OTk5OTk5OTk5IDMwMS40NCA3MjkuOTE5OTk5OTk5OTk5OCAzMDIuOTRRNzMxLjQ3OTk5OTk5OTk5OTkgMzA0LjQ0IDczMy42NCAzMDQuNDRaTTc4MS44OCAzNDIuOTZRNzc5LjAgMzQyLjk2IDc3Ni45NiAzNDAuOTE5OTk5OTk5OTk5OTZRNzc0LjkyIDMzOC44OCA3NzQuOTIgMzM2LjBRNzc0LjkyIDMzMy4xMiA3NzYuOTYgMzMxLjA4MDAwMDAwMDAwMDA0UTc3OS4wIDMyOS4wNCA3ODEuODggMzI5LjA0UTc4NC43NiAzMjkuMDQgNzg2LjggMzMxLjA4MDAwMDAwMDAwMDA0UTc4OC44Mzk5OTk5OTk5OTk5IDMzMy4xMiA3ODguODM5OTk5OTk5OTk5OSAzMzYuMFE3ODguODM5OTk5OTk5OTk5OSAzMzguODggNzg2LjggMzQwLjkxOTk5OTk5OTk5OTk2UTc4NC43NiAzNDIuOTYgNzgxLjg4IDM0Mi45NlpNNzYxLjEyIDM0Mi45NlE3NTguMjQgMzQyLjk2IDc1Ni4yIDM0MC45MTk5OTk5OTk5OTk5NlE3NTQuMTYgMzM4Ljg4IDc1NC4xNiAzMzYuMFE3NTQuMTYgMzMzLjEyIDc1Ni4yIDMzMS4wODAwMDAwMDAwMDAwNFE3NTguMjQgMzI5LjA0IDc2MS4xMiAzMjkuMDRRNzY0LjAgMzI5LjA0IDc2Ni4wNCAzMzEuMDgwMDAwMDAwMDAwMDRRNzY4LjA3OTk5OTk5OTk5OTkgMzMzLjEyIDc2OC4wNzk5OTk5OTk5OTk5IDMzNi4wUTc2OC4wNzk5OTk5OTk5OTk5IDMzOC44OCA3NjYuMDQgMzQwLjkxOTk5OTk5OTk5OTk2UTc2NC4wIDM0Mi45NiA3NjEuMTIgMzQyLjk2Wk03NTkuMTk5OTk5OTk5OTk5OSAzMTguMFYzMDQuNDRINzcyLjA0VjI4My40NEw3ODUuNTk5OTk5OTk5OTk5OSAyODAuNDRWMzE1LjI0UTc4NS41OTk5OTk5OTk5OTk5IDMxNi42OCA3ODQuMzk5OTk5OTk5OTk5OSAzMTcuMjhRNzgzLjE5OTk5OTk5OTk5OTkgMzE3Ljg4IDc4Mi4wIDMxNy45NFE3ODAuOCAzMTguMCA3ODAuOCAzMTguMFpNNzkxLjU5OTk5OTk5OTk5OTkgMzE4LjAgNzk5Ljc1OTk5OTk5OTk5OTkgMzA0LjQ0SDg3My40Mzk5OTk5OTk5OTk5UTg3My41NiAzMDAuMCA4NzEuNDU5OTk5OTk5OTk5OSAyOTcuMFE4NjkuMzU5OTk5OTk5OTk5OSAyOTQuMCA4NjIuNjM5OTk5OTk5OTk5OSAyOTQuMEg4MDQuOEw4MjEuNTk5OTk5OTk5OTk5OSAyNjYuMDRMODIyLjggMjY2Ljg4TDgxNi41NiAyODAuNDRIODYyLjYzOTk5OTk5OTk5OTlRODcwLjE5OTk5OTk5OTk5OTkgMjgwLjQ0IDg3NC44Nzk5OTk5OTk5OTk5IDI4Mi40OFE4NzkuNTYgMjg0LjUyIDg4Mi4wNzk5OTk5OTk5OTk5IDI4Ny45NFE4ODQuNTk5OTk5OTk5OTk5OSAyOTEuMzYgODg1LjYxOTk5OTk5OTk5OTkgMjk1LjYyUTg4Ni42Mzk5OTk5OTk5OTk5IDI5OS44OCA4ODYuODc5OTk5OTk5OTk5OSAzMDQuNDRIOTAxLjM5OTk5OTk5OTk5OTlWMzE4LjBaTTkxMS4wIDMxOC4wVjMwNC40NEg5MzcuNFYzMTguMFpNODk2LjYgMzE4LjBWMzA0LjQ0SDkwOS40NFYyMjUuMEw5MjMuMCAyMjIuMFYzMTUuMjRROTIzLjAgMzE2LjY4IDkyMS44IDMxNy4yOFE5MjAuNiAzMTcuODggOTE5LjQwMDAwMDAwMDAwMDEgMzE3Ljk0UTkxOC4yIDMxOC4wIDkxOC4yIDMxOC4wWk05NDQuOTYgMzQyLjk2UTk0Mi4wOCAzNDIuOTYgOTQwLjA0IDM0MC45MTk5OTk5OTk5OTk5NlE5MzguMCAzMzguODggOTM4LjAgMzM2LjBROTM4LjAgMzMzLjEyIDk0MC4wNCAzMzEuMDgwMDAwMDAwMDAwMDRROTQyLjA4IDMyOS4wNCA5NDQuOTYgMzI5LjA0UTk0Ny44NCAzMjkuMDQgOTQ5Ljg4IDMzMS4wODAwMDAwMDAwMDAwNFE5NTEuOTIgMzMzLjEyIDk1MS45MiAzMzYuMFE5NTEuOTIgMzM4Ljg4IDk0OS44OCAzNDAuOTE5OTk5OTk5OTk5OTZROTQ3Ljg0IDM0Mi45NiA5NDQuOTYgMzQyLjk2Wk05MzIuNiAzMTguMFYzMDQuNDRIOTQ1LjQ0VjI4My40NEw5NTkuMCAyODAuNDRWMzE1LjI0UTk1OS4wIDMxNi42OCA5NTcuOCAzMTcuMjhROTU2LjYgMzE3Ljg4IDk1NS40MDAwMDAwMDAwMDAxIDMxNy45NFE5NTQuMiAzMTguMCA5NTQuMiAzMTguMFoiLz4KPHBhdGggZmlsbD0iIzFFN0UzQSIgZD0iTTIzMi4yNDQ5OTk5OTk5OTk5OCA0NTUuMjVRMjM4Ljc5OTk5OTk5OTk5OTk4IDQ1Ni45NzUgMjQyLjk5NzUgNDU2Ljc0NVEyNDcuMTk1IDQ1Ni41MTUgMjQ5LjQ5NSA0NTQuOTA1UTI1MS43OTUgNDUzLjI5NSAyNTIuNjU3NDk5OTk5OTk5OTcgNDUwLjg4UTI1My41MTk5OTk5OTk5OTk5OCA0NDguNDY1IDI1My41MTk5OTk5OTk5OTk5OCA0NDYuMDVWNDA2LjAzTDI2NS4wMiA0MDMuNVY0NDQuOVEyNjUuMDIgNDUwLjk5NSAyNjIuNDMyNSA0NTQuODQ3NDk5OTk5OTk5OTdRMjU5Ljg0NDk5OTk5OTk5OTk3IDQ1OC43IDI1NS43MDQ5OTk5OTk5OTk5OCA0NjAuNDgyNDk5OTk5OTk5OTZRMjUxLjU2NDk5OTk5OTk5OTk3IDQ2Mi4yNjUgMjQ3LjAyMjQ5OTk5OTk5OTk4IDQ2Mi4xNVEyNDIuNDggNDYyLjAzNSAyMzguNTEyNSA0NjAuMjUyNTAwMDAwMDAwMDVRMjM0LjU0NSA0NTguNDcgMjMyLjI0NDk5OTk5OTk5OTk4IDQ1NS4yNVpNMjg3Ljc4OTk5OTk5OTk5OTk2IDQzOC4wIDI5My41Mzk5OTk5OTk5OTk5NiA0MjYuNUgzMTYuMTk1VjQzOC4wWk0yNzIuMzggNDUzLjE4UTI3OC45MzUgNDU0LjkwNSAyODMuMTMyNSA0NTQuNjc0OTk5OTk5OTk5OTVRMjg3LjMzIDQ1NC40NDUgMjg5LjYzIDQ1Mi44MzUwMDAwMDAwMDAwNFEyOTEuOTMgNDUxLjIyNSAyOTIuNzkyNSA0NDguODFRMjkzLjY1NSA0NDYuMzk1IDI5My42NTUgNDQzLjk4VjQyMy4yOEwzMDUuMTU1IDQyMC43NVY0NDIuODNRMzA1LjE1NSA0NDguOTI1IDMwMi41Njc1IDQ1Mi43Nzc1MDAwMDAwMDAwM1EyOTkuOTc5OTk5OTk5OTk5OTYgNDU2LjYzIDI5NS44NCA0NTguNDEyNVEyOTEuNyA0NjAuMTk1IDI4Ny4xNTc1IDQ2MC4wOFEyODIuNjE1IDQ1OS45NjUgMjc4LjY0NzUwMDAwMDAwMDA0IDQ1OC4xODI1UTI3NC42OCA0NTYuNCAyNzIuMzggNDUzLjE4Wk0zMDUuMTU1IDQyMC43NSAyODguMDIgNDAzLjVRMjg5LjUxNSA0MDMuNSAyOTEuOTI5OTk5OTk5OTk5OTUgNDAzLjVRMjk0LjM0NDk5OTk5OTk5OTk3IDQwMy41IDI5Ni45MzI1IDQwMy4wOTc0OTk5OTk5OTk5N1EyOTkuNTIgNDAyLjY5NSAzMDEuNzYyNSA0MDEuNTQ0OTk5OTk5OTk5OTZRMzA0LjAwNSA0MDAuMzk1IDMwNS4xNTUgMzk4LjIxWk0yODguMDIgNDM4LjBRMjgzLjMwNSA0MzguMCAyNzkuMzk1IDQzNS43UTI3NS40ODQ5OTk5OTk5OTk5NiA0MzMuNCAyNzMuMTI3NDk5OTk5OTk5OTQgNDI5LjQzMjVRMjcwLjc3IDQyNS40NjUgMjcwLjc3IDQyMC43NVEyNzAuNzcgNDE1LjkyIDI3My4xMjc0OTk5OTk5OTk5NCA0MTIuMDFRMjc1LjQ4NDk5OTk5OTk5OTk2IDQwOC4xIDI3OS4zOTUgNDA1LjhRMjgzLjMwNSA0MDMuNSAyODguMDIgNDAzLjVRMjkyLjczNDk5OTk5OTk5OTk2IDQwMy41IDI5Ni42NDUgNDA1LjhRMzAwLjU1NSA0MDguMSAzMDIuODU1IDQxMi4wMVEzMDUuMTU1IDQxNS45MiAzMDUuMTU1IDQyMC43NVEzMDUuMTU1IDQyNS40NjUgMzAyLjg1NSA0MjkuNDMyNVEzMDAuNTU1IDQzMy40IDI5Ni42NDUgNDM1LjdRMjkyLjczNDk5OTk5OTk5OTk2IDQzOC4wIDI4OC4wMiA0MzguMFpNMjg4LjAyIDQyNi41UTI5MC40MzUgNDI2LjUgMjkyLjEwMjQ5OTk5OTk5OTk2IDQyNC44MzI1UTI5My43NyA0MjMuMTY1IDI5My43NyA0MjAuNzVRMjkzLjc3IDQxOC4zMzUgMjkyLjEwMjQ5OTk5OTk5OTk2IDQxNi42Njc1UTI5MC40MzUgNDE1LjAgMjg4LjAyIDQxNS4wUTI4NS42MDQ5OTk5OTk5OTk5NiA0MTUuMCAyODMuOTM3NSA0MTYuNjY3NVEyODIuMjcgNDE4LjMzNSAyODIuMjcgNDIwLjc1UTI4Mi4yNyA0MjMuMTY1IDI4My45Mzc1IDQyNC44MzI1UTI4NS42MDQ5OTk5OTk5OTk5NiA0MjYuNSAyODguMDIgNDI2LjVaTTM0Mi4wNyA0MzguMCAzNDkuNTQ0OTk5OTk5OTk5OTYgNDI2LjVIMzcyLjJWNDM4LjBaTTMyNC44MiA0NDMuNzVWNDIwLjc1SDMyNi40M1Y0NDMuNzVaTTMxMS41OTQ5OTk5OTk5OTk5NyA0MzguMFY0MjYuNUgzMzQuNTk0OTk5OTk5OTk5OTdMMzQyLjA3IDQzOC4wWk0zNTQuMTQ1IDQ0My43NVY0MjAuNzVIMzU5LjIwNVY0NDMuNzVaTTM0Mi4wNyA0NjEuMFEzMzcuMzU0OTk5OTk5OTk5OTYgNDYxLjAgMzMzLjQ0NDk5OTk5OTk5OTk0IDQ1OC43UTMyOS41MzQ5OTk5OTk5OTk5NyA0NTYuNCAzMjcuMTc3NSA0NTIuNDMyNVEzMjQuODIgNDQ4LjQ2NSAzMjQuODIgNDQzLjc1UTMyNC44MiA0MzguOTIgMzI3LjE3NzUgNDM1LjAxUTMyOS41MzQ5OTk5OTk5OTk5NyA0MzEuMSAzMzMuNDQ0OTk5OTk5OTk5OTQgNDI4LjhRMzM3LjM1NDk5OTk5OTk5OTk2IDQyNi41IDM0Mi4wNyA0MjYuNVEzNDYuNzg0OTk5OTk5OTk5OTcgNDI2LjUgMzUwLjY5NDk5OTk5OTk5OTk0IDQyOC44UTM1NC42MDQ5OTk5OTk5OTk5NiA0MzEuMSAzNTYuOTA1IDQzNS4wMVEzNTkuMjA1IDQzOC45MiAzNTkuMjA1IDQ0My43NVEzNTkuMjA1IDQ0OC40NjUgMzU2LjkwNSA0NTIuNDMyNVEzNTQuNjA0OTk5OTk5OTk5OTYgNDU2LjQgMzUwLjY5NDk5OTk5OTk5OTk0IDQ1OC43UTM0Ni43ODQ5OTk5OTk5OTk5NyA0NjEuMCAzNDIuMDcgNDYxLjBaTTM0Mi4wNyA0NDkuNVEzNDQuNDg0OTk5OTk5OTk5OTYgNDQ5LjUgMzQ2LjE1MjUgNDQ3LjgzMjVRMzQ3LjgyIDQ0Ni4xNjUgMzQ3LjgyIDQ0My43NVEzNDcuODIgNDQxLjMzNSAzNDYuMTUyNSA0MzkuNjY3NVEzNDQuNDg0OTk5OTk5OTk5OTYgNDM4LjAgMzQyLjA3IDQzOC4wUTMzOS42NTUgNDM4LjAgMzM3Ljk4NzQ5OTk5OTk5OTk1IDQzOS42Njc1UTMzNi4zMiA0NDEuMzM1IDMzNi4zMiA0NDMuNzVRMzM2LjMyIDQ0Ni4xNjUgMzM3Ljk4NzQ5OTk5OTk5OTk1IDQ0Ny44MzI1UTMzOS42NTUgNDQ5LjUgMzQyLjA3IDQ0OS41Wk0zNTkuMjA1IDQyMC43NSAzNDIuMDcgNDAzLjVRMzQzLjU2NSA0MDMuNSAzNDUuOTggNDAzLjVRMzQ4LjM5NSA0MDMuNSAzNTAuOTgyNDk5OTk5OTk5OTYgNDAzLjA5NzQ5OTk5OTk5OTk3UTM1My41NyA0MDIuNjk1IDM1NS44MTI1IDQwMS41NDQ5OTk5OTk5OTk5NlEzNTguMDU1IDQwMC4zOTUgMzU5LjIwNSAzOTguMjFaTTM0Mi4wNyA0MzguMFEzMzcuMzU0OTk5OTk5OTk5OTYgNDM4LjAgMzMzLjQ0NDk5OTk5OTk5OTk0IDQzNS43UTMyOS41MzQ5OTk5OTk5OTk5NyA0MzMuNCAzMjcuMTc3NSA0MjkuNDMyNVEzMjQuODIgNDI1LjQ2NSAzMjQuODIgNDIwLjc1UTMyNC44MiA0MTUuOTIgMzI3LjE3NzUgNDEyLjAxUTMyOS41MzQ5OTk5OTk5OTk5NyA0MDguMSAzMzMuNDQ0OTk5OTk5OTk5OTQgNDA1LjhRMzM3LjM1NDk5OTk5OTk5OTk2IDQwMy41IDM0Mi4wNyA0MDMuNVEzNDYuNzg0OTk5OTk5OTk5OTcgNDAzLjUgMzUwLjY5NDk5OTk5OTk5OTk0IDQwNS44UTM1NC42MDQ5OTk5OTk5OTk5NiA0MDguMSAzNTYuOTA1IDQxMi4wMVEzNTkuMjA1IDQxNS45MiAzNTkuMjA1IDQyMC43NVEzNTkuMjA1IDQyNS40NjUgMzU2LjkwNSA0MjkuNDMyNVEzNTQuNjA0OTk5OTk5OTk5OTYgNDMzLjQgMzUwLjY5NDk5OTk5OTk5OTk0IDQzNS43UTM0Ni43ODQ5OTk5OTk5OTk5NyA0MzguMCAzNDIuMDcgNDM4LjBaTTM0Mi4wNyA0MjYuNVEzNDQuNDg0OTk5OTk5OTk5OTYgNDI2LjUgMzQ2LjE1MjUgNDI0LjgzMjVRMzQ3LjgyIDQyMy4xNjUgMzQ3LjgyIDQyMC43NVEzNDcuODIgNDE4LjMzNSAzNDYuMTUyNSA0MTYuNjY3NVEzNDQuNDg0OTk5OTk5OTk5OTYgNDE1LjAgMzQyLjA3IDQxNS4wUTMzOS42NTUgNDE1LjAgMzM3Ljk4NzQ5OTk5OTk5OTk1IDQxNi42Njc1UTMzNi4zMiA0MTguMzM1IDMzNi4zMiA0MjAuNzVRMzM2LjMyIDQyMy4xNjUgMzM3Ljk4NzQ5OTk5OTk5OTk1IDQyNC44MzI1UTMzOS42NTUgNDI2LjUgMzQyLjA3IDQyNi41Wk00MjMuMzc1IDM4MS40MlE0MjAuNjE1IDM4MS40MiA0MTguNjU5OTk5OTk5OTk5OTcgMzc5LjQ2NTAwMDAwMDAwMDAzUTQxNi43MDUgMzc3LjUxIDQxNi43MDUgMzc0Ljc1UTQxNi43MDUgMzcxLjk5IDQxOC42NTk5OTk5OTk5OTk5NyAzNzAuMDM0OTk5OTk5OTk5OTdRNDIwLjYxNSAzNjguMDggNDIzLjM3NSAzNjguMDhRNDI2LjEzNSAzNjguMDggNDI4LjA5IDM3MC4wMzQ5OTk5OTk5OTk5N1E0MzAuMDQ0OTk5OTk5OTk5OTYgMzcxLjk5IDQzMC4wNDQ5OTk5OTk5OTk5NiAzNzQuNzVRNDMwLjA0NDk5OTk5OTk5OTk2IDM3Ny41MSA0MjguMDkgMzc5LjQ2NTAwMDAwMDAwMDAzUTQyNi4xMzUgMzgxLjQyIDQyMy4zNzUgMzgxLjQyWk0zODMuMTI1IDQzMi4yNVYzOTQuNTNMMzk0LjYyNSAzOTIuMFY0MzIuMjVaTTM2Ny41OTk5OTk5OTk5OTk5NyA0MzguMFY0MjYuNUgzOTkuMjI0OTk5OTk5OTk5OTdWNDM4LjBaTTM4OC4yOTk5OTk5OTk5OTk5NSA0MzguMFY0MjYuNUg0NjMuNjI1UTQ2My43NCA0MjEuNjcgNDYxLjcyNzQ5OTk5OTk5OTk2IDQxOC4zMzUwMDAwMDAwMDAwNFE0NTkuNzE1IDQxNS4wIDQ1My4yNzUgNDE1LjBIMzg4LjI5OTk5OTk5OTk5OTk1VjQwMy41SDQ1My4yNzVRNDYwLjQwNSA0MDMuNSA0NjQuNzE3NSA0MDUuNDU1MDAwMDAwMDAwMDRRNDY5LjAzIDQwNy40MSA0NzEuMjcyNSA0MTAuNzQ1UTQ3My41MTUgNDE0LjA4IDQ3NC4zMiA0MTguMjJRNDc1LjEyNSA0MjIuMzYgNDc1LjEyNSA0MjYuNzg3NVE0NzUuMTI1IDQzMS4yMTUgNDc1LjEyNSA0MzUuMzU1UTQ3NS4xMjUgNDM2LjczNSA0NzMuOTc1IDQzNy4zMVE0NzIuODI1IDQzNy44ODUgNDcxLjY3NDk5OTk5OTk5OTk1IDQzNy45NDI1UTQ3MC41MjUgNDM4LjAgNDcwLjUyNSA0MzguMFoiLz4KPHBhdGggZmlsbD0iIzFFN0UzQSIgZD0iTTEyMS41MTc5ODU2MTE1MTA4IDY1MC4wVjYyMS41SDE1Ni4zNTQ5MTYwNjcxNDYzVjY1MC4wWk01OS43MTgyMjU0MTk2NjQyNjUgNjkyLjc1UTczLjMxODk0NDg0NDEyNDcgNjk3LjAyNSA4Mi4wMjgxNzc0NTgwMzM1OCA2OTYuNDU0OTk5OTk5OTk5OVE5MC43Mzc0MTAwNzE5NDI0NSA2OTUuODg1IDk1LjUwOTU5MjMyNjEzOTA5IDY5MS44OTVRMTAwLjI4MTc3NDU4MDMzNTc0IDY4Ny45MDUgMTAyLjA3MTM0MjkyNTY1OTQ4IDY4MS45MlExMDMuODYwOTExMjcwOTgzMjIgNjc1LjkzNSAxMDMuODYwOTExMjcwOTgzMjIgNjY5Ljk1VjU3MC43N0wxMjcuNzIxODIyNTQxOTY2NDMgNTY0LjVWNjY3LjFRMTI3LjcyMTgyMjU0MTk2NjQzIDY4Mi4yMDUgMTIyLjM1MzExNzUwNTk5NTIxIDY5MS43NTI1UTExNi45ODQ0MTI0NzAwMjM5OCA3MDEuMyAxMDguMzk0NDg0NDEyNDcwMDQgNzA1LjcxNzVROTkuODA0NTU2MzU0OTE2MDcgNzEwLjEzNSA5MC4zNzk0OTY0MDI4Nzc2OSA3MDkuODVRODAuOTU0NDM2NDUwODM5MzIgNzA5LjU2NSA3Mi43MjI0MjIwNjIzNTAxMiA3MDUuMTQ3NVE2NC40OTA0MDc2NzM4NjA5MSA3MDAuNzMgNTkuNzE4MjI1NDE5NjY0MjY1IDY5Mi43NVpNMTQ2LjgxMDU1MTU1ODc1MyA2NTAuMFY2MjEuNUgyMjcuOTM3NjQ5ODgwMDk1OTNWNjUwLjBaTTIxOC4zOTMyODUzNzE3MDI2MyA2NTAuMFY2MjEuNUgyOTkuNTIwMzgzNjkzMDQ1NlY2NTAuMFpNMjg5Ljk3NjAxOTE4NDY1MjMgNjUwLjBWNjIxLjVIMzcxLjEwMzExNzUwNTk5NTJWNjUwLjBaTTQwNi42NTU4NzUyOTk3NjAyIDcwOS4yOFE0MDAuOTI5MjU2NTk0NzI0MiA3MDkuMjggMzk2Ljg3MjkwMTY3ODY1NzA2IDcwNC40MzVRMzkyLjgxNjU0Njc2MjU4OTk1IDY5OS41OSAzOTIuODE2NTQ2NzYyNTg5OTUgNjkyLjc1UTM5Mi44MTY1NDY3NjI1ODk5NSA2ODUuOTEgMzk2Ljg3MjkwMTY3ODY1NzA2IDY4MS4wNjVRNDAwLjkyOTI1NjU5NDcyNDIgNjc2LjIyIDQwNi42NTU4NzUyOTk3NjAyIDY3Ni4yMlE0MTIuMzgyNDk0MDA0Nzk2MiA2NzYuMjIgNDE2LjQzODg0ODkyMDg2MzM0IDY4MS4wNjVRNDIwLjQ5NTIwMzgzNjkzMDUgNjg1LjkxIDQyMC40OTUyMDM4MzY5MzA1IDY5Mi43NVE0MjAuNDk1MjAzODM2OTMwNSA2OTkuNTkgNDE2LjQzODg0ODkyMDg2MzM0IDcwNC40MzVRNDEyLjM4MjQ5NDAwNDc5NjIgNzA5LjI4IDQwNi42NTU4NzUyOTk3NjAyIDcwOS4yOFpNMzY1LjM3NjQ5ODgwMDk1OTI3IDcwOS4yOFEzNTkuNjQ5ODgwMDk1OTIzMjcgNzA5LjI4IDM1NS41OTM1MjUxNzk4NTYxIDcwNC40MzVRMzUxLjUzNzE3MDI2Mzc4OSA2OTkuNTkgMzUxLjUzNzE3MDI2Mzc4OSA2OTIuNzVRMzUxLjUzNzE3MDI2Mzc4OSA2ODUuOTEgMzU1LjU5MzUyNTE3OTg1NjEgNjgxLjA2NVEzNTkuNjQ5ODgwMDk1OTIzMjcgNjc2LjIyIDM2NS4zNzY0OTg4MDA5NTkyNyA2NzYuMjJRMzcxLjEwMzExNzUwNTk5NTIgNjc2LjIyIDM3NS4xNTk0NzI0MjIwNjI0IDY4MS4wNjVRMzc5LjIxNTgyNzMzODEyOTU0IDY4NS45MSAzNzkuMjE1ODI3MzM4MTI5NTQgNjkyLjc1UTM3OS4yMTU4MjczMzgxMjk1NCA2OTkuNTkgMzc1LjE1OTQ3MjQyMjA2MjQgNzA0LjQzNVEzNzEuMTAzMTE3NTA1OTk1MiA3MDkuMjggMzY1LjM3NjQ5ODgwMDk1OTI3IDcwOS4yOFpNMzYxLjU1ODc1Mjk5NzYwMTkgNjUwLjBWNjIxLjVIMzkwLjE5MTg0NjUyMjc4MTc2VjU3MC43N0w0MTQuMDUyNzU3NzkzNzY1IDU2NC41VjY0My40NDVRNDE0LjA1Mjc1Nzc5Mzc2NSA2NDYuODY1IDQxMS42NjY2NjY2NjY2NjY3IDY0OC4yOVE0MDkuMjgwNTc1NTM5NTY4MzYgNjQ5LjcxNSA0MDYuODk0NDg0NDEyNDcwMDQgNjQ5Ljg1NzUwMDAwMDAwMDFRNDA0LjUwODM5MzI4NTM3MTcgNjUwLjAgNDA0LjUwODM5MzI4NTM3MTcgNjUwLjBaTTQ2MS4yOTczNjIxMTAzMTE4IDY1MC4wIDQ3My4yMjc4MTc3NDU4MDM0IDYyMS41SDUyMC4yMzM4MTI5NDk2NDAzVjY1MC4wWk00MjkuMzIzNzQxMDA3MTk0MjYgNjg3LjYyUTQ0Mi45MjQ0NjA0MzE2NTQ3IDY5MS44OTUgNDUxLjYzMzY5MzA0NTU2MzYzIDY5MS4zMjVRNDYwLjM0MjkyNTY1OTQ3MjUgNjkwLjc1NSA0NjUuMTE1MTA3OTEzNjY5MTQgNjg2Ljc2NVE0NjkuODg3MjkwMTY3ODY1NzMgNjgyLjc3NSA0NzEuNjc2ODU4NTEzMTg5NSA2NzYuNzlRNDczLjQ2NjQyNjg1ODUxMzIgNjcwLjgwNSA0NzMuNDY2NDI2ODU4NTEzMiA2NjQuODJWNjEzLjUyTDQ5Ny4zMjczMzgxMjk0OTY0IDYwNy4yNVY2NjEuOTdRNDk3LjMyNzMzODEyOTQ5NjQgNjc3LjA3NSA0OTEuOTU4NjMzMDkzNTI1MjQgNjg2LjYyMjVRNDg2LjU4OTkyODA1NzU1NCA2OTYuMTcgNDc4LjAgNzAwLjU4NzVRNDY5LjQxMDA3MTk0MjQ0NjA1IDcwNS4wMDUgNDU5Ljk4NTAxMTk5MDQwNzY2IDcwNC43MlE0NTAuNTU5OTUyMDM4MzY5MyA3MDQuNDM1IDQ0Mi4zMjc5Mzc2NDk4ODAxNCA3MDAuMDE3NDk5OTk5OTk5OVE0MzQuMDk1OTIzMjYxMzkwOSA2OTUuNiA0MjkuMzIzNzQxMDA3MTk0MjYgNjg3LjYyWk00OTcuMzI3MzM4MTI5NDk2NCA2MDcuMjUgNDYxLjc3NDU4MDMzNTczMTQ2IDU2NC41UTQ2NC44NzY0OTg4MDA5NTkyNyA1NjQuNSA0NjkuODg3MjkwMTY3ODY1OCA1NjQuNVE0NzQuODk4MDgxNTM0NzcyMjUgNTY0LjUgNDgwLjI2Njc4NjU3MDc0MzQgNTYzLjUwMjVRNDg1LjYzNTQ5MTYwNjcxNDY1IDU2Mi41MDUgNDkwLjI4ODM2OTMwNDU1NjM0IDU1OS42NTVRNDk0Ljk0MTI0NzAwMjM5ODEgNTU2LjgwNTAwMDAwMDAwMDEgNDk3LjMyNzMzODEyOTQ5NjQgNTUxLjM5Wk00NjEuNzc0NTgwMzM1NzMxNDYgNjUwLjBRNDUxLjk5MTYwNjcxNDYyODM1IDY1MC4wIDQ0My44Nzg4OTY4ODI0OTQgNjQ0LjNRNDM1Ljc2NjE4NzA1MDM1OTc1IDYzOC42IDQzMC44NzQ3MDAyMzk4MDgyIDYyOC43Njc0OTk5OTk5OTk5UTQyNS45ODMyMTM0MjkyNTY2NCA2MTguOTM1IDQyNS45ODMyMTM0MjkyNTY2NCA2MDcuMjVRNDI1Ljk4MzIxMzQyOTI1NjY0IDU5NS4yOCA0MzAuODc0NzAwMjM5ODA4MiA1ODUuNTg5OTk5OTk5OTk5OVE0MzUuNzY2MTg3MDUwMzU5NzUgNTc1LjkgNDQzLjg3ODg5Njg4MjQ5NCA1NzAuMlE0NTEuOTkxNjA2NzE0NjI4MzUgNTY0LjUgNDYxLjc3NDU4MDMzNTczMTQ2IDU2NC41UTQ3MS41NTc1NTM5NTY4MzQ1NyA1NjQuNSA0NzkuNjcwMjYzNzg4OTY4OSA1NzAuMlE0ODcuNzgyOTczNjIxMTAzMTcgNTc1LjkgNDkyLjU1NTE1NTg3NTI5OTc2IDU4NS41ODk5OTk5OTk5OTk5UTQ5Ny4zMjczMzgxMjk0OTY0IDU5NS4yOCA0OTcuMzI3MzM4MTI5NDk2NCA2MDcuMjVRNDk3LjMyNzMzODEyOTQ5NjQgNjE4LjkzNSA0OTIuNTU1MTU1ODc1Mjk5NzYgNjI4Ljc2NzQ5OTk5OTk5OTlRNDg3Ljc4Mjk3MzYyMTEwMzE3IDYzOC42IDQ3OS42NzAyNjM3ODg5Njg5IDY0NC4zUTQ3MS41NTc1NTM5NTY4MzQ1NyA2NTAuMCA0NjEuNzc0NTgwMzM1NzMxNDYgNjUwLjBaTTQ2MS43NzQ1ODAzMzU3MzE0NiA2MjEuNVE0NjYuNzg1MzcxNzAyNjM3OSA2MjEuNSA0NzAuMjQ1MjAzODM2OTMwNSA2MTcuMzY3NTAwMDAwMDAwMVE0NzMuNzA1MDM1OTcxMjIzMSA2MTMuMjM1IDQ3My43MDUwMzU5NzEyMjMxIDYwNy4yNVE0NzMuNzA1MDM1OTcxMjIzMSA2MDEuMjY1IDQ3MC4yNDUyMDM4MzY5MzA1IDU5Ny4xMzI0OTk5OTk5OTk5UTQ2Ni43ODUzNzE3MDI2Mzc5IDU5My4wIDQ2MS43NzQ1ODAzMzU3MzE0NiA1OTMuMFE0NTYuNzYzNzg4OTY4ODI1IDU5My4wIDQ1My4zMDM5NTY4MzQ1MzI0IDU5Ny4xMzI0OTk5OTk5OTk5UTQ0OS44NDQxMjQ3MDAyMzk4MyA2MDEuMjY1IDQ0OS44NDQxMjQ3MDAyMzk4MyA2MDcuMjVRNDQ5Ljg0NDEyNDcwMDIzOTgzIDYxMy4yMzUgNDUzLjMwMzk1NjgzNDUzMjQgNjE3LjM2NzUwMDAwMDAwMDFRNDU2Ljc2Mzc4ODk2ODgyNSA2MjEuNSA0NjEuNzc0NTgwMzM1NzMxNDYgNjIxLjVaTTUxMC42ODk0NDg0NDEyNDcxIDY1MC4wVjYyMS41SDU5MS44MTY1NDY3NjI1OTAxVjY1MC4wWk01ODIuMjcyMTgyMjU0MTk2NyA2NTAuMFY2MjEuNUg2NjMuMzk5MjgwNTc1NTM5NlY2NTAuMFpNNjUzLjg1NDkxNjA2NzE0NjMgNjUwLjBWNjIxLjVINzM0Ljk4MjAxNDM4ODQ4OTJWNjUwLjBaTTcyNS40Mzc2NDk4ODAwOTU5IDY1MC4wVjYyMS41SDgwNi41NjQ3NDgyMDE0Mzg5VjY1MC4wWk04ODQuMTEyNzA5ODMyMTM0MyA0NjcuMDNRODc4LjM4NjA5MTEyNzA5ODQgNDY3LjAzIDg3NC4zMjk3MzYyMTEwMzEzIDQ2Mi4xODQ5OTk5OTk5OTk5NVE4NzAuMjczMzgxMjk0OTY0MSA0NTcuMzQgODcwLjI3MzM4MTI5NDk2NDEgNDUwLjVRODcwLjI3MzM4MTI5NDk2NDEgNDQzLjY2IDg3NC4zMjk3MzYyMTEwMzEzIDQzOC44MTUwMDAwMDAwMDAwNVE4NzguMzg2MDkxMTI3MDk4NCA0MzMuOTcgODg0LjExMjcwOTgzMjEzNDMgNDMzLjk3UTg4OS44MzkzMjg1MzcxNzAzIDQzMy45NyA4OTMuODk1NjgzNDUzMjM3NiA0MzguODE1MDAwMDAwMDAwMDVRODk3Ljk1MjAzODM2OTMwNDcgNDQzLjY2IDg5Ny45NTIwMzgzNjkzMDQ3IDQ1MC41UTg5Ny45NTIwMzgzNjkzMDQ3IDQ1Ny4zNCA4OTMuODk1NjgzNDUzMjM3NiA0NjIuMTg0OTk5OTk5OTk5OTVRODg5LjgzOTMyODUzNzE3MDMgNDY3LjAzIDg4NC4xMTI3MDk4MzIxMzQzIDQ2Ny4wM1pNOTA0LjYzMzA5MzUyNTE3OTkgNTA5Ljc4UTg5OC45MDY0NzQ4MjAxNDQgNTA5Ljc4IDg5NC44NTAxMTk5MDQwNzY4IDUwNC45MzQ5OTk5OTk5OTk5NVE4OTAuNzkzNzY0OTg4MDA5NyA1MDAuMDkgODkwLjc5Mzc2NDk4ODAwOTcgNDkzLjI1UTg5MC43OTM3NjQ5ODgwMDk3IDQ4Ni40MSA4OTQuODUwMTE5OTA0MDc2OCA0ODEuNTY1MDAwMDAwMDAwMDVRODk4LjkwNjQ3NDgyMDE0NCA0NzYuNzIgOTA0LjYzMzA5MzUyNTE3OTkgNDc2LjcyUTkxMC4zNTk3MTIyMzAyMTU5IDQ3Ni43MiA5MTQuNDE2MDY3MTQ2MjgzIDQ4MS41NjUwMDAwMDAwMDAwNVE5MTguNDcyNDIyMDYyMzUwMiA0ODYuNDEgOTE4LjQ3MjQyMjA2MjM1MDIgNDkzLjI1UTkxOC40NzI0MjIwNjIzNTAyIDUwMC4wOSA5MTQuNDE2MDY3MTQ2MjgzIDUwNC45MzQ5OTk5OTk5OTk5NVE5MTAuMzU5NzEyMjMwMjE1OSA1MDkuNzggOTA0LjYzMzA5MzUyNTE3OTkgNTA5Ljc4Wk04NjMuMzUzNzE3MDI2Mzc5IDUwOS43OFE4NTcuNjI3MDk4MzIxMzQzIDUwOS43OCA4NTMuNTcwNzQzNDA1Mjc1OCA1MDQuOTM0OTk5OTk5OTk5OTVRODQ5LjUxNDM4ODQ4OTIwODcgNTAwLjA5IDg0OS41MTQzODg0ODkyMDg3IDQ5My4yNVE4NDkuNTE0Mzg4NDg5MjA4NyA0ODYuNDEgODUzLjU3MDc0MzQwNTI3NTggNDgxLjU2NTAwMDAwMDAwMDA1UTg1Ny42MjcwOTgzMjEzNDMgNDc2LjcyIDg2My4zNTM3MTcwMjYzNzkgNDc2LjcyUTg2OS4wODAzMzU3MzE0MTUgNDc2LjcyIDg3My4xMzY2OTA2NDc0ODIgNDgxLjU2NTAwMDAwMDAwMDA1UTg3Ny4xOTMwNDU1NjM1NDkzIDQ4Ni40MSA4NzcuMTkzMDQ1NTYzNTQ5MyA0OTMuMjVRODc3LjE5MzA0NTU2MzU0OTMgNTAwLjA5IDg3My4xMzY2OTA2NDc0ODIgNTA0LjkzNDk5OTk5OTk5OTk1UTg2OS4wODAzMzU3MzE0MTUgNTA5Ljc4IDg2My4zNTM3MTcwMjYzNzkgNTA5Ljc4Wk03OTcuMDIwMzgzNjkzMDQ1NiA2NTAuMFY2MjEuNUg4MjUuNjUzNDc3MjE4MjI1NVY1NzAuNzdMODQ5LjUxNDM4ODQ4OTIwODYgNTY0LjVWNjIxLjVIODczLjM3NTI5OTc2MDE5MTlWNTU2LjUyTDg5Ny4yMzYyMTEwMzExNzUxIDU1MC4yNVY2MjEuNUg5MjEuMDk3MTIyMzAyMTU4M1Y1NDIuMjdMOTQ0Ljk1ODAzMzU3MzE0MTUgNTM2LjBWNjIxLjVIOTczLjU5MTEyNzA5ODMyMTRWNjUwLjBaTTk2NC4wNDY3NjI1ODk5MjgyIDY1MC4wVjYyMS41SDk5Mi42Nzk4NTYxMTUxMDgxVjQyOC4yN0wxMDE2LjU0MDc2NzM4NjA5MTMgNDIyLjBWNjQzLjQ0NVExMDE2LjU0MDc2NzM4NjA5MTMgNjQ2Ljg2NSAxMDE0LjE1NDY3NjI1ODk5MjkgNjQ4LjI5UTEwMTEuNzY4NTg1MTMxODk0NiA2NDkuNzE1IDEwMDkuMzgyNDk0MDA0Nzk2NCA2NDkuODU3NTAwMDAwMDAwMVExMDA2Ljk5NjQwMjg3NzY5ODEgNjUwLjAgMTAwNi45OTY0MDI4Nzc2OTgxIDY1MC4wWk0xMDc1LjAwMDAwMDAwMDAwMDIgNjMzLjQ3UTEwNzMuNTY4MzQ1MzIzNzQxMSA2MzkuNzQgMTA2OC40MzgyNDk0MDA0OCA2NDQuMTU3NVExMDYzLjMwODE1MzQ3NzIxODQgNjQ4LjU3NSAxMDU2LjUwNzc5Mzc2NDk4OCA2NTAuMjg1MDAwMDAwMDAwMVExMDQ5LjcwNzQzNDA1Mjc1OCA2NTEuOTk1IDEwNDMuMzg0MjkyNTY1OTQ3NCA2NTAuMjg1MDAwMDAwMDAwMVExMDM3LjA2MTE1MTA3OTEzNjggNjQ4LjU3NSAxMDMyLjc2NjE4NzA1MDM1OTggNjQzLjAxNzVRMTAyOC40NzEyMjMwMjE1ODI4IDYzNy40NiAxMDI4LjQ3MTIyMzAyMTU4MjggNjI3LjJWNDI4LjI3TDEwNTIuMzMyMTM0MjkyNTY2IDQyMi4wVjYyNy4yUTEwNTIuMzMyMTM0MjkyNTY2IDYzMi4zMyAxMDU0Ljk1NjgzNDUzMjM3NDIgNjM0LjQ2NzVRMTA1Ny41ODE1MzQ3NzIxODIzIDYzNi42MDUgMTA2MS4zOTkyODA1NzU1Mzk3IDYzNi43NDc1UTEwNjUuMjE3MDI2Mzc4ODk3MSA2MzYuODkgMTA2OS4wMzQ3NzIxODIyNTQ1IDYzNS43NVExMDcyLjg1MjUxNzk4NTYxMTcgNjM0LjYxIDEwNzUuMDAwMDAwMDAwMDAwMiA2MzMuNDdaIi8+CjxwYXRoIGZpbGw9IiMxRTdFM0EiIGQ9Ik0zMzAuMDI5NDczMjgzODk0MyA3NjUuN1EzMjYuNTYxMTMzMjk1MzAzMyA3NjUuNyAzMjQuMTA0MzkyNDcwMDUxNCA3NjMuMTUwMDAwMDAwMDAwMVEzMjEuNjQ3NjUxNjQ0Nzk5NCA3NjAuNiAzMjEuNjQ3NjUxNjQ0Nzk5NCA3NTcuMFEzMjEuNjQ3NjUxNjQ0Nzk5NCA3NTMuNCAzMjQuMTA0MzkyNDcwMDUxNCA3NTAuODQ5OTk5OTk5OTk5OVEzMjYuNTYxMTMzMjk1MzAzMyA3NDguMyAzMzAuMDI5NDczMjgzODk0MyA3NDguM1EzMzMuNDk3ODEzMjcyNDg1MjUgNzQ4LjMgMzM1Ljk1NDU1NDA5NzczNzIgNzUwLjg0OTk5OTk5OTk5OTlRMzM4LjQxMTI5NDkyMjk4OTE2IDc1My40IDMzOC40MTEyOTQ5MjI5ODkxNiA3NTcuMFEzMzguNDExMjk0OTIyOTg5MTYgNzYwLjYgMzM1Ljk1NDU1NDA5NzczNzIgNzYzLjE1MDAwMDAwMDAwMDFRMzMzLjQ5NzgxMzI3MjQ4NTI1IDc2NS43IDMzMC4wMjk0NzMyODM4OTQzIDc2NS43Wk0zMzAuMDI5NDczMjgzODk0MyA3OTEuMlEzMjYuNTYxMTMzMjk1MzAzMyA3OTEuMiAzMjQuMTA0MzkyNDcwMDUxNCA3ODguNjUwMDAwMDAwMDAwMVEzMjEuNjQ3NjUxNjQ0Nzk5NCA3ODYuMSAzMjEuNjQ3NjUxNjQ0Nzk5NCA3ODIuNVEzMjEuNjQ3NjUxNjQ0Nzk5NCA3NzguOSAzMjQuMTA0MzkyNDcwMDUxNCA3NzYuMzQ5OTk5OTk5OTk5OVEzMjYuNTYxMTMzMjk1MzAzMyA3NzMuOCAzMzAuMDI5NDczMjgzODk0MyA3NzMuOFEzMzMuNDk3ODEzMjcyNDg1MjUgNzczLjggMzM1Ljk1NDU1NDA5NzczNzIgNzc2LjM0OTk5OTk5OTk5OTlRMzM4LjQxMTI5NDkyMjk4OTE2IDc3OC45IDMzOC40MTEyOTQ5MjI5ODkxNiA3ODIuNVEzMzguNDExMjk0OTIyOTg5MTYgNzg2LjEgMzM1Ljk1NDU1NDA5NzczNzIgNzg4LjY1MDAwMDAwMDAwMDFRMzMzLjQ5NzgxMzI3MjQ4NTI1IDc5MS4yIDMzMC4wMjk0NzMyODM4OTQzIDc5MS4yWk0zNDAuMDAwOTUwNzUxMDkzMzQgODUwLjAgMzQ5LjM5NDM3MTU1MzUyNzI2IDgzNS4wSDM3Ny44NjM2NjIyOTMyMTE2M1Y4NTAuMFpNMzU1LjQ2Mzk2NjUzMzU2MTUgODUwLjBWODIwLjBIMzYxLjgyMjU4OTg0NTk3ODNWODUwLjBaTTM0Ny4zNzExNzMyMjY4NDkyNCA4MDIuMFY3ODIuOTVMMzYxLjgyMjU4OTg0NTk3ODMgNzc1Ljc1Vjc5My45UTM2MC41MjE5NjIzNTAyNTY3IDc5Ni40NSAzNTguMTM3NDc4NjA4MTAwMzcgNzk4LjE3NVEzNTUuNzUyOTk0ODY1OTQ0MDYgNzk5LjkgMzUyLjkzNDk2ODYyNTIxMzkgODAwLjg3NVEzNTAuMTE2OTQyMzg0NDgzNzYgODAxLjg1IDM0Ny4zNzExNzMyMjY4NDkyNCA4MDIuMFpNMzQ3LjM3MTE3MzIyNjg0OTI0IDc3OS45NVY3MzMuM0wzNjEuODIyNTg5ODQ1OTc4MyA3MzAuMFY3NzIuNzVaTTM2MS44MjI1ODk4NDU5NzgzIDgyNy41IDM0MC4yODk5NzkwODM0NzU5NCA4MDUuMFEzNDIuMTY4NjYzMjQzOTYyNyA4MDUuMCAzNDUuMjAzNDYwNzMzOTc5OCA4MDUuMFEzNDguMjM4MjU4MjIzOTk2OSA4MDUuMCAzNTEuNDg5ODI2OTYzMzAwOTcgODA0LjQ3NVEzNTQuNzQxMzk1NzAyNjA1MSA4MDMuOTUgMzU3LjU1OTQyMTk0MzMzNTIgODAyLjQ1UTM2MC4zNzc0NDgxODQwNjU0MyA4MDAuOTUgMzYxLjgyMjU4OTg0NTk3ODMgNzk4LjFaTTM0MC4yODk5NzkwODM0NzU5NCA4NTAuMFEzMzQuMzY0ODk4MjY5NjMzIDg1MC4wIDMyOS40NTE0MTY2MTkxMjkxIDg0Ny4wUTMyNC41Mzc5MzQ5Njg2MjUyIDg0NC4wIDMyMS41NzUzOTQ1NjE3MDM4IDgzOC44MjVRMzE4LjYxMjg1NDE1NDc4MjI3IDgzMy42NSAzMTguNjEyODU0MTU0NzgyMjcgODI3LjVRMzE4LjYxMjg1NDE1NDc4MjI3IDgyMS4yIDMyMS41NzUzOTQ1NjE3MDM4IDgxNi4xUTMyNC41Mzc5MzQ5Njg2MjUyIDgxMS4wIDMyOS40NTE0MTY2MTkxMjkxIDgwOC4wUTMzNC4zNjQ4OTgyNjk2MzMgODA1LjAgMzQwLjI4OTk3OTA4MzQ3NTk0IDgwNS4wUTM0Ni4yMTUwNTk4OTczMTg5IDgwNS4wIDM1MS4xMjg1NDE1NDc4MjI4IDgwOC4wUTM1Ni4wNDIwMjMxOTgzMjY2NiA4MTEuMCAzNTguOTMyMzA2NTIyMTUyNSA4MTYuMVEzNjEuODIyNTg5ODQ1OTc4MyA4MjEuMiAzNjEuODIyNTg5ODQ1OTc4MyA4MjcuNVEzNjEuODIyNTg5ODQ1OTc4MyA4MzMuNjUgMzU4LjkzMjMwNjUyMjE1MjUgODM4LjgyNVEzNTYuMDQyMDIzMTk4MzI2NjYgODQ0LjAgMzUxLjEyODU0MTU0NzgyMjggODQ3LjBRMzQ2LjIxNTA1OTg5NzMxODkgODUwLjAgMzQwLjI4OTk3OTA4MzQ3NTk0IDg1MC4wWk0zNDAuMjg5OTc5MDgzNDc1OTQgODM1LjBRMzQzLjMyNDc3NjU3MzQ5MzA3IDgzNS4wIDM0NS40MjAyMzE5ODMyNjY4IDgzMi44MjVRMzQ3LjUxNTY4NzM5MzA0MDUgODMwLjY1IDM0Ny41MTU2ODczOTMwNDA1IDgyNy41UTM0Ny41MTU2ODczOTMwNDA1IDgyNC4zNSAzNDUuNDIwMjMxOTgzMjY2OCA4MjIuMTc1UTM0My4zMjQ3NzY1NzM0OTMwNyA4MjAuMCAzNDAuMjg5OTc5MDgzNDc1OTQgODIwLjBRMzM3LjI1NTE4MTU5MzQ1ODggODIwLjAgMzM1LjE1OTcyNjE4MzY4NTEgODIyLjE3NVEzMzMuMDY0MjcwNzczOTExNCA4MjQuMzUgMzMzLjA2NDI3MDc3MzkxMTQgODI3LjVRMzMzLjA2NDI3MDc3MzkxMTQgODMwLjY1IDMzNS4xNTk3MjYxODM2ODUxIDgzMi44MjVRMzM3LjI1NTE4MTU5MzQ1ODggODM1LjAgMzQwLjI4OTk3OTA4MzQ3NTk0IDgzNS4wWk0zODYuOTY4MDU0NzYzMjYyOTYgNzg2LjI1UTM4My40OTk3MTQ3NzQ2NzIgNzg2LjI1IDM4MS4wNDI5NzM5NDk0MiA3ODMuN1EzNzguNTg2MjMzMTI0MTY4MSA3ODEuMTUgMzc4LjU4NjIzMzEyNDE2ODEgNzc3LjU1UTM3OC41ODYyMzMxMjQxNjgxIDc3My45NDk5OTk5OTk5OTk5IDM4MS4wNDI5NzM5NDk0MiA3NzEuMzk5OTk5OTk5OTk5OVEzODMuNDk5NzE0Nzc0NjcyIDc2OC44NDk5OTk5OTk5OTk5IDM4Ni45NjgwNTQ3NjMyNjI5NiA3NjguODQ5OTk5OTk5OTk5OVEzOTAuNDM2Mzk0NzUxODUzOSA3NjguODQ5OTk5OTk5OTk5OSAzOTIuODkzMTM1NTc3MTA1OSA3NzEuMzk5OTk5OTk5OTk5OVEzOTUuMzQ5ODc2NDAyMzU3ODQgNzczLjk0OTk5OTk5OTk5OTkgMzk1LjM0OTg3NjQwMjM1Nzg0IDc3Ny41NVEzOTUuMzQ5ODc2NDAyMzU3ODQgNzgxLjE1IDM5Mi44OTMxMzU1NzcxMDU5IDc4My43UTM5MC40MzYzOTQ3NTE4NTM5IDc4Ni4yNSAzODYuOTY4MDU0NzYzMjYyOTYgNzg2LjI1Wk0zNzIuMDgzMDk1NjQ1NTYgODUwLjBWODM1LjBIMzg5LjQyNDc5NTU4ODUxNDk0VjgwOC4zTDQwMy44NzYyMTIyMDc2NDQgODA1LjBWODQ2LjU1UTQwMy44NzYyMTIyMDc2NDQgODQ4LjM1IDQwMi40MzEwNzA1NDU3MzExMyA4NDkuMVE0MDAuOTg1OTI4ODgzODE4MiA4NDkuODUgMzk5LjU0MDc4NzIyMTkwNTI1IDg0OS45MjVRMzk4LjA5NTY0NTU1OTk5MjM2IDg1MC4wIDM5OC4wOTU2NDU1NTk5OTIzNiA4NTAuMFpNNDE2Ljg4MjQ4NzE2NDg2MDI3IDg1MC4wUTQxNi44ODI0ODcxNjQ4NjAyNyA4NTAuMCA0MTUuNDM3MzQ1NTAyOTQ3MyA4NDkuOTI1UTQxMy45OTIyMDM4NDEwMzQ0NCA4NDkuODUgNDEyLjU0NzA2MjE3OTEyMTU1IDg0OS4xUTQxMS4xMDE5MjA1MTcyMDg2IDg0OC4zNSA0MTEuMTAxOTIwNTE3MjA4NiA4NDYuNTVWNzMzLjNMNDI1LjU1MzMzNzEzNjMzNzc1IDczMC4wVjgzNS4wSDQ0Mi44OTUwMzcwNzkyOTI2NVY4NTAuMFpNNDY0LjQyNzY0Nzg0MTc5NDk2IDg4MS4yUTQ2MC45NTkzMDc4NTMyMDQgODgxLjIgNDU4LjUwMjU2NzAyNzk1MjA3IDg3OC42NTAwMDAwMDAwMDAxUTQ1Ni4wNDU4MjYyMDI3MDAxIDg3Ni4xIDQ1Ni4wNDU4MjYyMDI3MDAxIDg3Mi41UTQ1Ni4wNDU4MjYyMDI3MDAxIDg2OC45IDQ1OC41MDI1NjcwMjc5NTIwNyA4NjYuMzQ5OTk5OTk5OTk5OVE0NjAuOTU5MzA3ODUzMjA0IDg2My44IDQ2NC40Mjc2NDc4NDE3OTQ5NiA4NjMuOFE0NjcuODk1OTg3ODMwMzg1OTMgODYzLjggNDcwLjM1MjcyODY1NTYzNzg2IDg2Ni4zNDk5OTk5OTk5OTk5UTQ3Mi44MDk0Njk0ODA4ODk4NSA4NjguOSA0NzIuODA5NDY5NDgwODg5ODUgODcyLjVRNDcyLjgwOTQ2OTQ4MDg4OTg1IDg3Ni4xIDQ3MC4zNTI3Mjg2NTU2Mzc4NiA4NzguNjUwMDAwMDAwMDAwMVE0NjcuODk1OTg3ODMwMzg1OTMgODgxLjIgNDY0LjQyNzY0Nzg0MTc5NDk2IDg4MS4yWk00MzkuNDI2Njk3MDkwNzAxNiA4ODEuMlE0MzUuOTU4MzU3MTAyMTEwNjUgODgxLjIgNDMzLjUwMTYxNjI3Njg1ODcgODc4LjY1MDAwMDAwMDAwMDFRNDMxLjA0NDg3NTQ1MTYwNjc0IDg3Ni4xIDQzMS4wNDQ4NzU0NTE2MDY3NCA4NzIuNVE0MzEuMDQ0ODc1NDUxNjA2NzQgODY4LjkgNDMzLjUwMTYxNjI3Njg1ODcgODY2LjM0OTk5OTk5OTk5OTlRNDM1Ljk1ODM1NzEwMjExMDY1IDg2My44IDQzOS40MjY2OTcwOTA3MDE2IDg2My44UTQ0Mi44OTUwMzcwNzkyOTI2IDg2My44IDQ0NS4zNTE3Nzc5MDQ1NDQ1IDg2Ni4zNDk5OTk5OTk5OTk5UTQ0Ny44MDg1MTg3Mjk3OTY1IDg2OC45IDQ0Ny44MDg1MTg3Mjk3OTY1IDg3Mi41UTQ0Ny44MDg1MTg3Mjk3OTY1IDg3Ni4xIDQ0NS4zNTE3Nzc5MDQ1NDQ1IDg3OC42NTAwMDAwMDAwMDAxUTQ0Mi44OTUwMzcwNzkyOTI2IDg4MS4yIDQzOS40MjY2OTcwOTA3MDE2IDg4MS4yWk00MzcuMTE0NDcwNDMxNjQxIDg1MC4wVjgzNS4wSDQ1NC40NTYxNzAzNzQ1OTU5NlY4MDguM0w0NjguOTA3NTg2OTkzNzI1MDMgODA1LjBWODQ2LjU1UTQ2OC45MDc1ODY5OTM3MjUwMyA4NDguMzUgNDY3LjQ2MjQ0NTMzMTgxMjEgODQ5LjFRNDY2LjAxNzMwMzY2OTg5OTIgODQ5Ljg1IDQ2NC41NzIxNjIwMDc5ODYzIDg0OS45MjVRNDYzLjEyNzAyMDM0NjA3MzQgODUwLjAgNDYzLjEyNzAyMDM0NjA3MzQgODUwLjBaTTQ3Ni4xMzMyOTUzMDMyODk2IDg1MC4wIDQ4NC44MDQxNDUyNzQ3NjcwNSA4MzUuMEg1NzYuNTcwNjQwODA2MjM3UTU3Ni43MTUxNTQ5NzI0MjgyIDgyOC43IDU3NC4xODYxNTcwNjQwODA2IDgyNC4zNVE1NzEuNjU3MTU5MTU1NzMzIDgyMC4wIDU2My41NjQzNjU4NDkwMjA2IDgyMC4wSDQ5Mi4wMjk4NTM1ODQzMzE2TDUxMS4xMDU3MjM1MjE1ODIwNCA3ODcuMEw1MTIuNTUwODY1MTgzNDk0OSA3ODguMDVMNTA1LjAzNjEyODU0MTU0NzggODA1LjBINTYzLjU2NDM2NTg0OTAyMDZRNTcyLjUyNDI0NDE1Mjg4MDggODA1LjAgNTc3Ljg3MTI2ODMwMTk1ODUgODA3LjU1UTU4My4yMTgyOTI0NTEwMzYzIDgxMC4xIDU4Ni4wMzYzMTg2OTE3NjY0IDgxNC4zNzVRNTg4Ljg1NDM0NDkzMjQ5NjYgODE4LjY1IDU4OS44NjU5NDQwOTU4MzU2IDgyMy45NzQ5OTk5OTk5OTk5UTU5MC44Nzc1NDMyNTkxNzQ3IDgyOS4zIDU5MS4wMjIwNTc0MjUzNjYgODM1LjBINjA4LjM2Mzc1NzM2ODMyMDlWODUwLjBaTTYxNy40NjgxNDk4MzgzNzI0IDc4Ni4yNVE2MTMuOTk5ODA5ODQ5NzgxMyA3ODYuMjUgNjExLjU0MzA2OTAyNDUyOTQgNzgzLjdRNjA5LjA4NjMyODE5OTI3NzQgNzgxLjE1IDYwOS4wODYzMjgxOTkyNzc0IDc3Ny41NVE2MDkuMDg2MzI4MTk5Mjc3NCA3NzMuOTQ5OTk5OTk5OTk5OSA2MTEuNTQzMDY5MDI0NTI5NCA3NzEuMzk5OTk5OTk5OTk5OVE2MTMuOTk5ODA5ODQ5NzgxMyA3NjguODQ5OTk5OTk5OTk5OSA2MTcuNDY4MTQ5ODM4MzcyNCA3NjguODQ5OTk5OTk5OTk5OVE2MjAuOTM2NDg5ODI2OTYzMyA3NjguODQ5OTk5OTk5OTk5OSA2MjMuMzkzMjMwNjUyMjE1MyA3NzEuMzk5OTk5OTk5OTk5OVE2MjUuODQ5OTcxNDc3NDY3MiA3NzMuOTQ5OTk5OTk5OTk5OSA2MjUuODQ5OTcxNDc3NDY3MiA3NzcuNTVRNjI1Ljg0OTk3MTQ3NzQ2NzIgNzgxLjE1IDYyMy4zOTMyMzA2NTIyMTUzIDc4My43UTYyMC45MzY0ODk4MjY5NjMzIDc4Ni4yNSA2MTcuNDY4MTQ5ODM4MzcyNCA3ODYuMjVaTTYxOS45MjQ4OTA2NjM2MjQyIDg1MC4wVjgzNS4wSDY1MS43MTgwMDcyMjU3MDgyVjg1MC4wWk02MTkuOTI0ODkwNjYzNjI0MiA4MTguNVY3OTcuOEw2MzQuMzc2MzA3MjgyNzUzNCA3OTQuNVY4MTguNVpNNjAyLjU4MzE5MDcyMDY2OTMgODUwLjBWODM1LjBINjE5LjkyNDg5MDY2MzYyNDJWODA4LjNMNjM0LjM3NjMwNzI4Mjc1MzQgODA1LjBWODQ2LjU1UTYzNC4zNzYzMDcyODI3NTM0IDg0OC4zNSA2MzIuOTMxMTY1NjIwODQwNCA4NDkuMVE2MzEuNDg2MDIzOTU4OTI3NSA4NDkuODUgNjMwLjA0MDg4MjI5NzAxNDYgODQ5LjkyNVE2MjguNTk1NzQwNjM1MTAxNyA4NTAuMCA2MjguNTk1NzQwNjM1MTAxNyA4NTAuMFpNNjQ1LjkzNzQ0MDU3ODA1NjcgODUwLjBWODM1LjBINjYzLjI3OTE0MDUyMTAxMTVWODA4LjNMNjc3LjczMDU1NzE0MDE0MDcgODA1LjBWODM1LjBINjkyLjE4MTk3Mzc1OTI2OThWODAwLjhMNzA2LjYzMzM5MDM3ODM5ODkgNzk3LjVWODM1LjBINzIxLjA4NDgwNjk5NzUyOFY3OTMuM0w3MzUuNTM2MjIzNjE2NjU3MSA3OTAuMFY4MzUuMEg3NTIuODc3OTIzNTU5NjEyMVY4NTAuMFpNNzQ3LjA5NzM1NjkxMTk2MDQgODUwLjBWODM1LjBINzY0LjQzOTA1Njg1NDkxNTNWNzMzLjNMNzc4Ljg5MDQ3MzQ3NDA0NDUgNzMwLjBWODQ2LjU1UTc3OC44OTA0NzM0NzQwNDQ1IDg0OC4zNSA3NzcuNDQ1MzMxODEyMTMxNiA4NDkuMVE3NzYuMDAwMTkwMTUwMjE4NiA4NDkuODUgNzc0LjU1NTA0ODQ4ODMwNTcgODQ5LjkyNVE3NzMuMTA5OTA2ODI2MzkyOCA4NTAuMCA3NzMuMTA5OTA2ODI2MzkyOCA4NTAuMFpNODE0LjI5NjQ0NDE5MDkxMDggODQxLjNRODEzLjQyOTM1OTE5Mzc2MyA4NDQuNiA4MTAuMzIyMzA0NjIwNjUwNCA4NDYuOTI1UTgwNy4yMTUyNTAwNDc1Mzc2IDg0OS4yNSA4MDMuMDk2NTk2MzExMDg1NyA4NTAuMTVRNzk4Ljk3Nzk0MjU3NDYzNCA4NTEuMDUgNzk1LjE0ODMxNzE3MDU2NDcgODUwLjE1UTc5MS4zMTg2OTE3NjY0OTU2IDg0OS4yNSA3ODguNzE3NDM2Nzc1MDUyNCA4NDYuMzI1UTc4Ni4xMTYxODE3ODM2MDkxIDg0My40IDc4Ni4xMTYxODE3ODM2MDkxIDgzOC4wVjczMy4zTDgwMC41Njc1OTg0MDI3MzgyIDczMC4wVjgzOC4wUTgwMC41Njc1OTg0MDI3MzgyIDg0MC43IDgwMi4xNTcyNTQyMzA4NDI1IDg0MS44MjVRODAzLjc0NjkxMDA1ODk0NjYgODQyLjk1IDgwNi4wNTkxMzY3MTgwMDczIDg0My4wMjUwMDAwMDAwMDAxUTgwOC4zNzEzNjMzNzcwNjggODQzLjEgODEwLjY4MzU5MDAzNjEyODYgODQyLjVRODEyLjk5NTgxNjY5NTE4OTIgODQxLjkgODE0LjI5NjQ0NDE5MDkxMDggODQxLjNaTTg2Ni4zMjE1NDQwMTk3NzU2IDc5OC43UTg2Mi44NTMyMDQwMzExODQ1IDc5OC43IDg2MC4zOTY0NjMyMDU5MzI2IDc5Ni4xNTAwMDAwMDAwMDAxUTg1Ny45Mzk3MjIzODA2ODA3IDc5My42IDg1Ny45Mzk3MjIzODA2ODA3IDc5MC4wUTg1Ny45Mzk3MjIzODA2ODA3IDc4Ni40IDg2MC4zOTY0NjMyMDU5MzI2IDc4My44NDk5OTk5OTk5OTk5UTg2Mi44NTMyMDQwMzExODQ1IDc4MS4zIDg2Ni4zMjE1NDQwMTk3NzU2IDc4MS4zUTg2OS43ODk4ODQwMDgzNjY2IDc4MS4zIDg3Mi4yNDY2MjQ4MzM2MTg1IDc4My44NDk5OTk5OTk5OTk5UTg3NC43MDMzNjU2NTg4NzA0IDc4Ni40IDg3NC43MDMzNjU2NTg4NzA0IDc5MC4wUTg3NC43MDMzNjU2NTg4NzA0IDc5My42IDg3Mi4yNDY2MjQ4MzM2MTg1IDc5Ni4xNTAwMDAwMDAwMDAxUTg2OS43ODk4ODQwMDgzNjY2IDc5OC43IDg2Ni4zMjE1NDQwMTk3NzU2IDc5OC43Wk04ODUuNjg2NDQyMjg5NDA4NSA4NTAuMFY4MzUuMEg5MDYuNzg1NTEwNTUzMzM3MVY4NTAuMFpNODY1LjAyMDkxNjUyNDA1MzkgODgwLjZRODU2LjQ5NDU4MDcxODc2NzggODgwLjYgODUxLjAwMzA0MjQwMzQ5ODcgODc3LjIyNVE4NDUuNTExNTA0MDg4MjI5NiA4NzMuODUgODQyLjQwNDQ0OTUxNTExNjggODY4LjgyNVE4MzkuMjk3Mzk0OTQyMDA0MSA4NjMuOCA4MzcuOTk2NzY3NDQ2MjgyNSA4NTguNjI1UTgzNi42OTYxMzk5NTA1NjA5IDg1My40NSA4MzYuNjk2MTM5OTUwNTYwOSA4NTAuMFE4MzYuNjk2MTM5OTUwNTYwOSA4NDMuNCA4MzkuMzY5NjUyMDI1MDk5OCA4MzcuNFE4NDIuMDQzMTY0MDk5NjM4NiA4MzEuNCA4NDYuMjM0MDc0OTE5MTg2IDgyNi42NzVRODUwLjQyNDk4NTczODczMzUgODIxLjk1IDg1NC45MDQ5MjQ4OTA2NjM2IDgxOC45NVE4NTUuMTkzOTUzMjIzMDQ2MiA4MjEuOCA4NTQuNjE1ODk2NTU4MjgxIDgyNC4zNDk5OTk5OTk5OTk5UTg1NC4wMzc4Mzk4OTM1MTU4IDgyNi45IDg1Mi4wMTQ2NDE1NjY4Mzc3IDgyOS43NVE4NTMuNjA0Mjk3Mzk0OTQxOSA4MzAuNSA4NTQuNjg4MTUzNjQxMzc2NiA4MzEuOTI1UTg1NS43NzIwMDk4ODc4MTEyIDgzMy4zNSA4NTYuMjA1NTUyMzg2Mzg1MSA4MzUuMFE4NTYuNjM5MDk0ODg0OTU5IDgzNi42NSA4NTYuMjA1NTUyMzg2Mzg1MiA4MzguNDVRODU0LjE4MjM1NDA1OTcwNzEgODM3LjI1IDg1Mi42NjQ5NTUzMTQ2OTg1IDgzNi43MjVRODUxLjE0NzU1NjU2OTY5IDgzNi4yIDg0OS4xMjQzNTgyNDMwMTE5IDgzNi41UTg0NS4wNzc5NjE1ODk2NTU3IDgzNi45NSA4NDMuMDU0NzYzMjYyOTc3NiA4NDEuM1E4NDEuMDMxNTY0OTM2Mjk5NiA4NDUuNjUgODQxLjAzMTU2NDkzNjI5OTYgODUwLjBRODQxLjAzMTU2NDkzNjI5OTYgODU1LjEgODQzLjQxNjA0ODY3ODQ1NTggODU5LjgyNVE4NDUuODAwNTMyNDIwNjEyMiA4NjQuNTUgODUwLjkzMDc4NTMyMDQwMyA4NjcuNDc0OTk5OTk5OTk5OVE4NTYuMDYxMDM4MjIwMTkzOCA4NzAuNCA4NjQuMjk4MzQ1NjkzMDk3NCA4NzAuNFE4NzEuNjY4NTY4MTY4ODUzMyA4NzAuNCA4NzYuMDc2MjUwMjM3Njg3NiA4NjYuOFE4ODAuNDgzOTMyMzA2NTIyMSA4NjMuMiA4ODIuMjkwMzU5MzgzOTEzMyA4NTcuNzI1UTg4NC4wOTY3ODY0NjEzMDQzIDg1Mi4yNSA4ODMuNjYzMjQzOTYyNzMwNSA4NDcuMFE4ODMuMzc0MjE1NjMwMzQ3OSA4NDIuNjUgODgxLjY0MDA0NTYzNjA1MjQgODM4LjU5OTk5OTk5OTk5OTlRODc5LjkwNTg3NTY0MTc1NjkgODM0LjU1IDg3Ny44MTA0MjAyMzE5ODMyIDgzMS4zMjVRODc1LjcxNDk2NDgyMjIwOTUgODI4LjEgODc0LjI2OTgyMzE2MDI5NjUgODI2LjNMODgxLjc4NDU1OTgwMjI0MzYgODEwLjdRODg3LjI3NjA5ODExNzUxMjggODE3LjYgODkxLjYxMTUyMzEwMzI1MTYgODI2LjgyNVE4OTUuOTQ2OTQ4MDg4OTkwMiA4MzYuMDUgODk1Ljk0Njk0ODA4ODk5MDIgODQ5LjI1UTg5NS45NDY5NDgwODg5OTAyIDg1Ny42NSA4OTIuMTg5NTc5NzY4MDE2NiA4NjQuODQ5OTk5OTk5OTk5OVE4ODguNDMyMjExNDQ3MDQzMSA4NzIuMDUgODgxLjU2Nzc4ODU1Mjk1NjcgODc2LjMyNVE4NzQuNzAzMzY1NjU4ODcwNCA4ODAuNiA4NjUuMDIwOTE2NTI0MDUzOSA4ODAuNlpNOTI4LjMxODEyMTMxNTgzOTQgODgxLjJROTI0Ljg0OTc4MTMyNzI0ODQgODgxLjIgOTIyLjM5MzA0MDUwMTk5NjQgODc4LjY1MDAwMDAwMDAwMDFROTE5LjkzNjI5OTY3Njc0NDUgODc2LjEgOTE5LjkzNjI5OTY3Njc0NDUgODcyLjVROTE5LjkzNjI5OTY3Njc0NDUgODY4LjkgOTIyLjM5MzA0MDUwMTk5NjQgODY2LjM0OTk5OTk5OTk5OTlROTI0Ljg0OTc4MTMyNzI0ODQgODYzLjggOTI4LjMxODEyMTMxNTgzOTQgODYzLjhROTMxLjc4NjQ2MTMwNDQzMDQgODYzLjggOTM0LjI0MzIwMjEyOTY4MjMgODY2LjM0OTk5OTk5OTk5OTlROTM2LjY5OTk0Mjk1NDkzNDMgODY4LjkgOTM2LjY5OTk0Mjk1NDkzNDMgODcyLjVROTM2LjY5OTk0Mjk1NDkzNDMgODc2LjEgOTM0LjI0MzIwMjEyOTY4MjMgODc4LjY1MDAwMDAwMDAwMDFROTMxLjc4NjQ2MTMwNDQzMDQgODgxLjIgOTI4LjMxODEyMTMxNTgzOTQgODgxLjJaTTkwMy4zMTcxNzA1NjQ3NDYxIDg4MS4yUTg5OS44NDg4MzA1NzYxNTUgODgxLjIgODk3LjM5MjA4OTc1MDkwMzEgODc4LjY1MDAwMDAwMDAwMDFRODk0LjkzNTM0ODkyNTY1MTIgODc2LjEgODk0LjkzNTM0ODkyNTY1MTIgODcyLjVRODk0LjkzNTM0ODkyNTY1MTIgODY4LjkgODk3LjM5MjA4OTc1MDkwMzEgODY2LjM0OTk5OTk5OTk5OTlRODk5Ljg0ODgzMDU3NjE1NSA4NjMuOCA5MDMuMzE3MTcwNTY0NzQ2MSA4NjMuOFE5MDYuNzg1NTEwNTUzMzM3MSA4NjMuOCA5MDkuMjQyMjUxMzc4NTg5IDg2Ni4zNDk5OTk5OTk5OTk5UTkxMS42OTg5OTIyMDM4NDA5IDg2OC45IDkxMS42OTg5OTIyMDM4NDA5IDg3Mi41UTkxMS42OTg5OTIyMDM4NDA5IDg3Ni4xIDkwOS4yNDIyNTEzNzg1ODkgODc4LjY1MDAwMDAwMDAwMDFROTA2Ljc4NTUxMDU1MzMzNzEgODgxLjIgOTAzLjMxNzE3MDU2NDc0NjEgODgxLjJaTTkxOC4zNDY2NDM4NDg2NDA0IDg1MC4wVjgzNS4wSDk1MC4xMzk3NjA0MTA3MjQ0Vjg1MC4wWk05MDEuMDA0OTQzOTA1Njg1NSA4NTAuMFY4MzUuMEg5MTguMzQ2NjQzODQ4NjQwNFY4MDguM0w5MzIuNzk4MDYwNDY3NzY5NiA4MDUuMFY4NDYuNTVROTMyLjc5ODA2MDQ2Nzc2OTYgODQ4LjM1IDkzMS4zNTI5MTg4MDU4NTY3IDg0OS4xUTkyOS45MDc3NzcxNDM5NDM3IDg0OS44NSA5MjguNDYyNjM1NDgyMDMwOCA4NDkuOTI1UTkyNy4wMTc0OTM4MjAxMTc5IDg1MC4wIDkyNy4wMTc0OTM4MjAxMTc5IDg1MC4wWk05NDQuMzU5MTkzNzYzMDcyOSA4NTAuMFY4MzUuMEg5NjEuMTIyODM3MDQxMjYyNlE5NTkuMDk5NjM4NzE0NTg0NiA4MzMuOCA5NTguMjMyNTUzNzE3NDM2OCA4MzEuMzI1UTk1Ny4zNjU0Njg3MjAyODkxIDgyOC44NSA5NTcuNTA5OTgyODg2NDgwMyA4MjYuMzc1UTk1Ny42NTQ0OTcwNTI2NzE2IDgyMy45IDk1OC41MjE1ODIwNDk4MTk0IDgyMi41NVE5NTkuNjc3Njk1Mzc5MzQ5NiA4MjAuNiA5NjIuOTI5MjY0MTE4NjUzNyA4MTcuNlE5NjYuMTgwODMyODU3OTU3NyA4MTQuNiA5NzIuOTcyOTk4NjY4OTQ4NCA4MTAuOTI1UTk3OS43NjUxNjQ0Nzk5MzkxIDgwNy4yNSA5OTEuNDcwODExOTQxNDMzNyA4MDMuMzVMOTkyLjQ4MjQxMTEwNDc3MjcgODA0LjdROTgzLjgxMTU2MTEzMzI5NTMgODA4LjkgOTc5LjI1OTM2NDg5ODI2OTYgODEyLjU3NVE5NzQuNzA3MTY4NjYzMjQzOSA4MTYuMjUgOTczLjExNzUxMjgzNTEzOTggODIwLjBROTcyLjM5NDk0MjAwNDE4MzMgODIxLjk1IDk3Mi42ODM5NzAzMzY1NjU4IDgyNC4zNVE5NzIuOTcyOTk4NjY4OTQ4NCA4MjYuNzUgOTc0LjI3MzYyNjE2NDY3MDEgODI4LjFROTc2LjI5NjgyNDQ5MTM0ODIgODMwLjM1IDk3OS4xMTQ4NTA3MzIwNzg0IDgzMi42NzVROTgxLjkzMjg3Njk3MjgwODYgODM1LjAgOTg2LjI2ODMwMTk1ODU0NzIgODM1LjBIMTAyMC45NTE3MDE4NDQ0NTcxTDEwMTIuMjgwODUxODcyOTc5NiA4NTAuMFpNMTAzMC4yMDA2MDg0ODA2OTk5IDg2OS44UTEwMzguNDM3OTE1OTUzNjAzNCA4NzIuMDUgMTA0My43MTI2ODMwMTk1ODU1IDg3MS43NVExMDQ4Ljk4NzQ1MDA4NTU2NzYgODcxLjQ1IDEwNTEuODc3NzMzNDA5MzkzNCA4NjkuMzVRMTA1NC43NjgwMTY3MzMyMTk0IDg2Ny4yNSAxMDU1Ljg1MTg3Mjk3OTY1NCA4NjQuMVExMDU2LjkzNTcyOTIyNjA4ODYgODYwLjk1IDEwNTYuOTM1NzI5MjI2MDg4NiA4NTcuOFY4MzAuOEwxMDcxLjM4NzE0NTg0NTIxNzcgODI3LjVWODU2LjNRMTA3MS4zODcxNDU4NDUyMTc3IDg2NC4yNSAxMDY4LjEzNTU3NzEwNTkxMzYgODY5LjI3NVExMDY0Ljg4NDAwODM2NjYwOTYgODc0LjMgMTA1OS42ODE0OTgzODM3MjMgODc2LjYyNVExMDU0LjQ3ODk4ODQwMDgzNjcgODc4Ljk1IDEwNDguNzcwNjc4ODM2MjgwNyA4NzguOFExMDQzLjA2MjM2OTI3MTcyNDcgODc4LjY1IDEwMzguMDc2NjMwNTM4MTI1MyA4NzYuMzI1UTEwMzMuMDkwODkxODA0NTI1NyA4NzQuMCAxMDMwLjIwMDYwODQ4MDY5OTkgODY5LjhaTTEwNzEuMzg3MTQ1ODQ1MjE3NyA4MjcuNSAxMDQ5Ljg1NDUzNTA4MjcxNTMgODA1LjBRMTA1MS43MzMyMTkyNDMyMDIzIDgwNS4wIDEwNTQuNzY4MDE2NzMzMjE5NCA4MDUuMFExMDU3LjgwMjgxNDIyMzIzNjUgODA1LjAgMTA2MS4wNTQzODI5NjI1NDA2IDgwNC40NzVRMTA2NC4zMDU5NTE3MDE4NDQ2IDgwMy45NSAxMDY3LjEyMzk3Nzk0MjU3NDYgODAyLjQ1UTEwNjkuOTQyMDA0MTgzMzA0OCA4MDAuOTUgMTA3MS4zODcxNDU4NDUyMTc3IDc5OC4xWk0xMDQ5Ljg1NDUzNTA4MjcxNTMgODUwLjBRMTA0My45Mjk0NTQyNjg4NzI0IDg1MC4wIDEwMzkuMDE1OTcyNjE4MzY4NiA4NDcuMFExMDM0LjEwMjQ5MDk2Nzg2NDcgODQ0LjAgMTAzMS4xMzk5NTA1NjA5NDM0IDgzOC44MjVRMTAyOC4xNzc0MTAxNTQwMjE4IDgzMy42NSAxMDI4LjE3NzQxMDE1NDAyMTggODI3LjVRMTAyOC4xNzc0MTAxNTQwMjE4IDgyMS4yIDEwMzEuMTM5OTUwNTYwOTQzNCA4MTYuMVExMDM0LjEwMjQ5MDk2Nzg2NDcgODExLjAgMTAzOS4wMTU5NzI2MTgzNjg2IDgwOC4wUTEwNDMuOTI5NDU0MjY4ODcyNCA4MDUuMCAxMDQ5Ljg1NDUzNTA4MjcxNTMgODA1LjBRMTA1NS43Nzk2MTU4OTY1NTg0IDgwNS4wIDEwNjAuNjkzMDk3NTQ3MDYyMyA4MDguMFExMDY1LjYwNjU3OTE5NzU2NjEgODExLjAgMTA2OC40OTY4NjI1MjEzOTIgODE2LjFRMTA3MS4zODcxNDU4NDUyMTc3IDgyMS4yIDEwNzEuMzg3MTQ1ODQ1MjE3NyA4MjcuNVExMDcxLjM4NzE0NTg0NTIxNzcgODMzLjY1IDEwNjguNDk2ODYyNTIxMzkyIDgzOC44MjVRMTA2NS42MDY1NzkxOTc1NjYxIDg0NC4wIDEwNjAuNjkzMDk3NTQ3MDYyMyA4NDcuMFExMDU1Ljc3OTYxNTg5NjU1ODQgODUwLjAgMTA0OS44NTQ1MzUwODI3MTUzIDg1MC4wWk0xMDQ5Ljg1NDUzNTA4MjcxNTMgODM1LjBRMTA1Mi44ODkzMzI1NzI3MzI0IDgzNS4wIDEwNTQuOTg0Nzg3OTgyNTA2IDgzMi44MjVRMTA1Ny4wODAyNDMzOTIyOCA4MzAuNjUgMTA1Ny4wODAyNDMzOTIyOCA4MjcuNVExMDU3LjA4MDI0MzM5MjI4IDgyNC4zNSAxMDU0Ljk4NDc4Nzk4MjUwNiA4MjIuMTc1UTEwNTIuODg5MzMyNTcyNzMyNCA4MjAuMCAxMDQ5Ljg1NDUzNTA4MjcxNTMgODIwLjBRMTA0Ni44MTk3Mzc1OTI2OTg0IDgyMC4wIDEwNDQuNzI0MjgyMTgyOTI0NSA4MjIuMTc1UTEwNDIuNjI4ODI2NzczMTUwOSA4MjQuMzUgMTA0Mi42Mjg4MjY3NzMxNTA5IDgyNy41UTEwNDIuNjI4ODI2NzczMTUwOSA4MzAuNjUgMTA0NC43MjQyODIxODI5MjQ1IDgzMi44MjVRMTA0Ni44MTk3Mzc1OTI2OTg0IDgzNS4wIDEwNDkuODU0NTM1MDgyNzE1MyA4MzUuMFoiLz4KPGc+PGxpbmUgeDE9IjcxNS4wIiB5MT0iNDcwLjAiIHgyPSI2NjAuNCIgeTI9IjQ4OC4zIiBzdHJva2U9IiMxRjZFMzMiIHN0cm9rZS13aWR0aD0iMi4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNzE1LjAiIHkxPSI0NzAuMCIgeDI9IjY3Ni4yIiB5Mj0iNDM2LjciIHN0cm9rZT0iIzFGNkUzMyIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI3MDkuOCIgeTE9IjQ2OC4zIiB4Mj0iNjY0LjEiIHkyPSI0NzEuNiIgc3Ryb2tlPSIjM0ZBMzREIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjcwOS44IiB5MT0iNDY4LjMiIHgyPSI2NzUuOSIgeTI9IjQzNS42IiBzdHJva2U9IiM1QkI1NUYiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNzA0LjYiIHkxPSI0NjYuNyIgeDI9IjY1NS4xIiB5Mj0iNDc1LjUiIHN0cm9rZT0iIzFGNkUzMyIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI3MDQuNiIgeTE9IjQ2Ni43IiB4Mj0iNjU2LjIiIHkyPSI0MTQuOCIgc3Ryb2tlPSIjMjY4MDQwIiBzdHJva2Utd2lkdGg9IjIuMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjY5OS4zIiB5MT0iNDY1LjAiIHgyPSI2MzAuMCIgeTI9IjQ5My40IiBzdHJva2U9IiMyRThCM0UiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjk5LjMiIHkxPSI0NjUuMCIgeDI9IjY1OS40IiB5Mj0iNDI0LjUiIHN0cm9rZT0iIzFGNkUzMyIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2OTQuMSIgeTE9IjQ2My4zIiB4Mj0iNjM1LjkiIHkyPSI0NzcuMyIgc3Ryb2tlPSIjM0ZBMzREIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjY5NC4xIiB5MT0iNDYzLjMiIHgyPSI2NTguNCIgeTI9IjQwNi4zIiBzdHJva2U9IiM1QkI1NUYiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjg4LjkiIHkxPSI0NjEuNyIgeDI9IjYyNi4yIiB5Mj0iNDkwLjUiIHN0cm9rZT0iIzFGNkUzMyIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2ODguOSIgeTE9IjQ2MS43IiB4Mj0iNjM4LjciIHkyPSI0MzAuMSIgc3Ryb2tlPSIjM0ZBMzREIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjY4My43IiB5MT0iNDYwLjAiIHgyPSI2MjUuMCIgeTI9IjQ4Ny40IiBzdHJva2U9IiMyRThCM0UiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjgzLjciIHkxPSI0NjAuMCIgeDI9IjY0Ny4yIiB5Mj0iNDA3LjEiIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2NzguNCIgeTE9IjQ1OC4zIiB4Mj0iNjE5LjIiIHkyPSI0ODQuNyIgc3Ryb2tlPSIjMjY4MDQwIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjY3OC40IiB5MT0iNDU4LjMiIHgyPSI2MzEuOCIgeTI9IjM4OC40IiBzdHJva2U9IiMyRThCM0UiIHN0cm9rZS13aWR0aD0iMi4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjczLjIiIHkxPSI0NTYuNyIgeDI9IjU5NC40IiB5Mj0iNTAwLjMiIHN0cm9rZT0iIzNGQTM0RCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2NzMuMiIgeTE9IjQ1Ni43IiB4Mj0iNjA5LjYiIHkyPSI0MDMuMiIgc3Ryb2tlPSIjMjY4MDQwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjY2OC4wIiB5MT0iNDU1LjAiIHgyPSI2MDUuOCIgeTI9IjQ1My4zIiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjY4LjAiIHkxPSI0NTUuMCIgeDI9IjY0My43IiB5Mj0iMzc5LjMiIHN0cm9rZT0iIzI2ODA0MCIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2NjIuOSIgeTE9IjQ1Mi40IiB4Mj0iNTg0LjciIHkyPSI0ODcuNyIgc3Ryb2tlPSIjMUY2RTMzIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjY2Mi45IiB5MT0iNDUyLjQiIHgyPSI2MzIuMiIgeTI9IjM4MS4wIiBzdHJva2U9IiM1QkI1NUYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjU3LjgiIHkxPSI0NDkuOSIgeDI9IjU3OS40IiB5Mj0iNDY3LjAiIHN0cm9rZT0iIzI2ODA0MCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2NTcuOCIgeTE9IjQ0OS45IiB4Mj0iNjEzLjgiIHkyPSIzNzMuNyIgc3Ryb2tlPSIjMkU4QjNFIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjY1Mi43IiB5MT0iNDQ3LjMiIHgyPSI1NTguOSIgeTI9IjQ1Ni4yIiBzdHJva2U9IiMyNjgwNDAiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjUyLjciIHkxPSI0NDcuMyIgeDI9IjYwMC4wIiB5Mj0iMzc1LjgiIHN0cm9rZT0iIzI2ODA0MCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2NDcuNiIgeTE9IjQ0NC44IiB4Mj0iNTc1LjIiIHkyPSI0MzguMyIgc3Ryb2tlPSIjMjY4MDQwIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjY0Ny42IiB5MT0iNDQ0LjgiIHgyPSI1NzguNSIgeTI9IjM4MS4wIiBzdHJva2U9IiMyNjgwNDAiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjQyLjQiIHkxPSI0NDIuMiIgeDI9IjU2MC41IiB5Mj0iNDQ0LjkiIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2NDIuNCIgeTE9IjQ0Mi4yIiB4Mj0iNjA5LjQiIHkyPSIzNjQuOSIgc3Ryb2tlPSIjMjY4MDQwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYzNy4zIiB5MT0iNDM5LjciIHgyPSI1MzguOCIgeTI9IjQ0Ni45IiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjM3LjMiIHkxPSI0MzkuNyIgeDI9IjYwOC42IiB5Mj0iMzYwLjciIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2MzIuMiIgeTE9IjQzNy4xIiB4Mj0iNTI3LjEiIHkyPSI0MzMuOCIgc3Ryb2tlPSIjMUY2RTMzIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYzMi4yIiB5MT0iNDM3LjEiIHgyPSI1NzcuNyIgeTI9IjM4MS4wIiBzdHJva2U9IiM1QkI1NUYiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjI3LjEiIHkxPSI0MzQuNiIgeDI9IjUzNC44IiB5Mj0iNDM2LjMiIHN0cm9rZT0iIzI2ODA0MCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2MjcuMSIgeTE9IjQzNC42IiB4Mj0iNTY3LjgiIHkyPSIzNzIuMyIgc3Ryb2tlPSIjMkU4QjNFIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYyMi4wIiB5MT0iNDMyLjAiIHgyPSI1MTYuNSIgeTI9IjQxNi4zIiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjIyLjAiIHkxPSI0MzIuMCIgeDI9IjYwNy41IiB5Mj0iMzM5LjEiIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2MTcuOSIgeTE9IjQyOC43IiB4Mj0iNTE0LjMiIHkyPSI0NDYuOSIgc3Ryb2tlPSIjMkU4QjNFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYxNy45IiB5MT0iNDI4LjciIHgyPSI2MTguMSIgeTI9IjMyNy40IiBzdHJva2U9IiMyNjgwNDAiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjEzLjgiIHkxPSI0MjUuMyIgeDI9IjUzOC45IiB5Mj0iNDE4LjkiIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2MTMuOCIgeTE9IjQyNS4zIiB4Mj0iNTkwLjQiIHkyPSIzNTUuMyIgc3Ryb2tlPSIjMkU4QjNFIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYwOS43IiB5MT0iNDIyLjAiIHgyPSI1MjYuMSIgeTI9IjQxMi4zIiBzdHJva2U9IiM1QkI1NUYiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjA5LjciIHkxPSI0MjIuMCIgeDI9IjU2Mi40IiB5Mj0iMzYxLjIiIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2MDUuNiIgeTE9IjQxOC43IiB4Mj0iNTM1LjUiIHkyPSI0MDEuOSIgc3Ryb2tlPSIjM0ZBMzREIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYwNS42IiB5MT0iNDE4LjciIHgyPSI2MDMuNyIgeTI9IjM0Mi4wIiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjAxLjQiIHkxPSI0MTUuMyIgeDI9IjUxNy45IiB5Mj0iNDAzLjAiIHN0cm9rZT0iIzVCQjU1RiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2MDEuNCIgeTE9IjQxNS4zIiB4Mj0iNTYyLjYiIHkyPSIzMTQuNCIgc3Ryb2tlPSIjNUJCNTVGIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU5Ny4zIiB5MT0iNDEyLjAiIHgyPSI1MjQuMSIgeTI9IjQwNi45IiBzdHJva2U9IiMxRjZFMzMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTk3LjMiIHkxPSI0MTIuMCIgeDI9IjU1Ni44IiB5Mj0iMzQyLjkiIHN0cm9rZT0iIzI2ODA0MCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1OTMuMiIgeTE9IjQwOC43IiB4Mj0iNTI0LjYiIHkyPSI0MjQuNCIgc3Ryb2tlPSIjM0ZBMzREIiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU5My4yIiB5MT0iNDA4LjciIHgyPSI1OTIuNiIgeTI9IjMzMy43IiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMi4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTg5LjEiIHkxPSI0MDUuMyIgeDI9IjUwMS42IiB5Mj0iNDE0LjkiIHN0cm9rZT0iIzFGNkUzMyIgc3Ryb2tlLXdpZHRoPSIyLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1ODkuMSIgeTE9IjQwNS4zIiB4Mj0iNTk5LjIiIHkyPSIzMTEuNyIgc3Ryb2tlPSIjM0ZBMzREIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU4NS4wIiB5MT0iNDAyLjAiIHgyPSI1MTUuOSIgeTI9IjM3Ni4zIiBzdHJva2U9IiMyRThCM0UiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTg1LjAiIHkxPSI0MDIuMCIgeDI9IjU5NC45IiB5Mj0iMzA2LjYiIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1ODEuNyIgeTE9IjM5Ny45IiB4Mj0iNDg5LjgiIHkyPSIzNzIuMCIgc3Ryb2tlPSIjNUJCNTVGIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU4MS43IiB5MT0iMzk3LjkiIHgyPSI2MTEuMyIgeTI9IjMwNy40IiBzdHJva2U9IiMyNjgwNDAiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTc4LjMiIHkxPSIzOTMuOCIgeDI9IjUwNi4xIiB5Mj0iMzgyLjAiIHN0cm9rZT0iIzVCQjU1RiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NzguMyIgeTE9IjM5My44IiB4Mj0iNTcyLjQiIHkyPSIzMjcuNyIgc3Ryb2tlPSIjMkU4QjNFIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU3NS4wIiB5MT0iMzg5LjciIHgyPSI1MDkuNyIgeTI9IjM1Ny41IiBzdHJva2U9IiMyNjgwNDAiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTc1LjAiIHkxPSIzODkuNyIgeDI9IjU4OS43IiB5Mj0iMzExLjkiIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIyLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NzEuNyIgeTE9IjM4NS42IiB4Mj0iNDc4LjgiIHkyPSIzNjkuNiIgc3Ryb2tlPSIjMkU4QjNFIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU3MS43IiB5MT0iMzg1LjYiIHgyPSI1NTYuOCIgeTI9IjMxNy4yIiBzdHJva2U9IiMyRThCM0UiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTY4LjMiIHkxPSIzODEuNCIgeDI9IjQ5Mi4xIiB5Mj0iMzU0LjIiIHN0cm9rZT0iIzVCQjU1RiIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NjguMyIgeTE9IjM4MS40IiB4Mj0iNTg4LjQiIHkyPSIzMDcuOCIgc3Ryb2tlPSIjNUJCNTVGIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU2NS4wIiB5MT0iMzc3LjMiIHgyPSI1MDUuNiIgeTI9IjM2MC45IiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTY1LjAiIHkxPSIzNzcuMyIgeDI9IjU3Ny45IiB5Mj0iMjk0LjciIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NjEuNyIgeTE9IjM3My4yIiB4Mj0iNDk5LjUiIHkyPSIzNjUuNyIgc3Ryb2tlPSIjMjY4MDQwIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU2MS43IiB5MT0iMzczLjIiIHgyPSI1NjUuOSIgeTI9IjI5MS43IiBzdHJva2U9IiMxRjZFMzMiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTU4LjMiIHkxPSIzNjkuMSIgeDI9IjQ5MS4zIiB5Mj0iMzcwLjkiIHN0cm9rZT0iIzI2ODA0MCIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NTguMyIgeTE9IjM2OS4xIiB4Mj0iNTczLjYiIHkyPSIzMTAuOCIgc3Ryb2tlPSIjMkU4QjNFIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU1NS4wIiB5MT0iMzY1LjAiIHgyPSI0OTEuMSIgeTI9IjMxOC42IiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTU1LjAiIHkxPSIzNjUuMCIgeDI9IjU3NS40IiB5Mj0iMjkxLjEiIHN0cm9rZT0iIzVCQjU1RiIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NTIuOCIgeTE9IjM2MC4wIiB4Mj0iNDk0LjkiIHkyPSIzNDEuNCIgc3Ryb2tlPSIjM0ZBMzREIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU1Mi44IiB5MT0iMzYwLjAiIHgyPSI1NTkuMSIgeTI9IjMwOC44IiBzdHJva2U9IiM1QkI1NUYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTUwLjYiIHkxPSIzNTUuMCIgeDI9IjQ5MC44IiB5Mj0iMzM1LjYiIHN0cm9rZT0iIzVCQjU1RiIgc3Ryb2tlLXdpZHRoPSIyLjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NTAuNiIgeTE9IjM1NS4wIiB4Mj0iNTgwLjIiIHkyPSIyODkuNSIgc3Ryb2tlPSIjM0ZBMzREIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU0OC4zIiB5MT0iMzUwLjAiIHgyPSI0OTYuOSIgeTI9IjMzNi4yIiBzdHJva2U9IiM1QkI1NUYiIHN0cm9rZS13aWR0aD0iMi4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTQ4LjMiIHkxPSIzNTAuMCIgeDI9IjU0OS4zIiB5Mj0iMjg4LjQiIHN0cm9rZT0iIzFGNkUzMyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NDYuMSIgeTE9IjM0NS4wIiB4Mj0iNTA3LjYiIHkyPSIzMTYuNiIgc3Ryb2tlPSIjMUY2RTMzIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU0Ni4xIiB5MT0iMzQ1LjAiIHgyPSI1NjcuMiIgeTI9IjI5My41IiBzdHJva2U9IiMyRThCM0UiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTQzLjkiIHkxPSIzNDAuMCIgeDI9IjUwMC44IiB5Mj0iMzEwLjMiIHN0cm9rZT0iIzNGQTM0RCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NDMuOSIgeTE9IjM0MC4wIiB4Mj0iNTY3LjEiIHkyPSIyOTAuMyIgc3Ryb2tlPSIjMUY2RTMzIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU0MS43IiB5MT0iMzM1LjAiIHgyPSI0OTIuNSIgeTI9IjMxNS45IiBzdHJva2U9IiMyRThCM0UiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTQxLjciIHkxPSIzMzUuMCIgeDI9IjUzNC42IiB5Mj0iMjc0LjQiIHN0cm9rZT0iIzI2ODA0MCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1MzkuNCIgeTE9IjMzMC4wIiB4Mj0iNDk0LjEiIHkyPSIyOTEuOCIgc3Ryb2tlPSIjNUJCNTVGIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjUzOS40IiB5MT0iMzMwLjAiIHgyPSI1NDkuNSIgeTI9IjI3Ni40IiBzdHJva2U9IiMyRThCM0UiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTM3LjIiIHkxPSIzMjUuMCIgeDI9IjQ5OS41IiB5Mj0iMzAwLjIiIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1MzcuMiIgeTE9IjMyNS4wIiB4Mj0iNTQ1LjMiIHkyPSIyNzYuNiIgc3Ryb2tlPSIjMUY2RTMzIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjUzNS4wIiB5MT0iMzIwLjAiIHgyPSI0ODMuNCIgeTI9IjI5OS40IiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTM1LjAiIHkxPSIzMjAuMCIgeDI9IjU1OS4xIiB5Mj0iMjczLjAiIHN0cm9rZT0iIzFGNkUzMyIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2NTUuMCIgeTE9IjQ1Mi4wIiB4Mj0iNjM1LjQiIHkyPSI0OTAuMiIgc3Ryb2tlPSIjMUY2RTMzIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjY1NS4wIiB5MT0iNDUyLjAiIHgyPSI2MTQuNiIgeTI9IjQzNi4zIiBzdHJva2U9IiMxRjZFMzMiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjQ5LjMiIHkxPSI0NTQuMyIgeDI9IjYxNi43IiB5Mj0iNDk0LjEiIHN0cm9rZT0iIzVCQjU1RiIgc3Ryb2tlLXdpZHRoPSIyLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2NDkuMyIgeTE9IjQ1NC4zIiB4Mj0iNjE0LjgiIHkyPSI0MjkuMiIgc3Ryb2tlPSIjNUJCNTVGIiBzdHJva2Utd2lkdGg9IjIuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjY0My42IiB5MT0iNDU2LjYiIHgyPSI2MDguMiIgeTI9IjUwNC4zIiBzdHJva2U9IiMyNjgwNDAiIHN0cm9rZS13aWR0aD0iMi4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjQzLjYiIHkxPSI0NTYuNiIgeDI9IjU5My4wIiB5Mj0iNDU5LjciIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2MzcuOSIgeTE9IjQ1OC45IiB4Mj0iNjA3LjUiIHkyPSI0OTMuNiIgc3Ryb2tlPSIjNUJCNTVGIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYzNy45IiB5MT0iNDU4LjkiIHgyPSI1NzguOSIgeTI9IjQyOS45IiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjMyLjEiIHkxPSI0NjEuMSIgeDI9IjU4NS41IiB5Mj0iNTA1LjMiIHN0cm9rZT0iIzFGNkUzMyIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2MzIuMSIgeTE9IjQ2MS4xIiB4Mj0iNTYxLjIiIHkyPSI0NDguOSIgc3Ryb2tlPSIjMjY4MDQwIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYyNi40IiB5MT0iNDYzLjQiIHgyPSI1ODAuOSIgeTI9IjUwMy45IiBzdHJva2U9IiM1QkI1NUYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjI2LjQiIHkxPSI0NjMuNCIgeDI9IjU1OS45IiB5Mj0iNDM0LjYiIHN0cm9rZT0iIzFGNkUzMyIgc3Ryb2tlLXdpZHRoPSIyLjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2MjAuNyIgeTE9IjQ2NS43IiB4Mj0iNTc2LjQiIHkyPSI1MTUuOSIgc3Ryb2tlPSIjMUY2RTMzIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYyMC43IiB5MT0iNDY1LjciIHgyPSI1NTkuNSIgeTI9IjQ2MC43IiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMi4wIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjE1LjAiIHkxPSI0NjguMCIgeDI9IjU4My4zIiB5Mj0iNTMwLjgiIHN0cm9rZT0iIzI2ODA0MCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2MTUuMCIgeTE9IjQ2OC4wIiB4Mj0iNTUzLjgiIHkyPSI0NDkuNSIgc3Ryb2tlPSIjMkU4QjNFIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYwOC42IiB5MT0iNDY5LjEiIHgyPSI1NzIuNyIgeTI9IjUxNC4wIiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNjA4LjYiIHkxPSI0NjkuMSIgeDI9IjU1My4wIiB5Mj0iNDA1LjciIHN0cm9rZT0iIzI2ODA0MCIgc3Ryb2tlLXdpZHRoPSIyLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI2MDIuMSIgeTE9IjQ3MC4zIiB4Mj0iNTU2LjgiIHkyPSI1MDUuNCIgc3Ryb2tlPSIjNUJCNTVGIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjYwMi4xIiB5MT0iNDcwLjMiIHgyPSI1NTEuNyIgeTI9IjQzNy44IiBzdHJva2U9IiM1QkI1NUYiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTk1LjciIHkxPSI0NzEuNCIgeDI9IjUzMS43IiB5Mj0iNTIwLjciIHN0cm9rZT0iIzVCQjU1RiIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1OTUuNyIgeTE9IjQ3MS40IiB4Mj0iNTE0LjEiIHkyPSI0NTIuOCIgc3Ryb2tlPSIjMjY4MDQwIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU4OS4zIiB5MT0iNDcyLjYiIHgyPSI1NDkuMCIgeTI9IjUxNC43IiBzdHJva2U9IiMyRThCM0UiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTg5LjMiIHkxPSI0NzIuNiIgeDI9IjUyMy40IiB5Mj0iNDU0LjciIHN0cm9rZT0iIzI2ODA0MCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1ODIuOSIgeTE9IjQ3My43IiB4Mj0iNTE2LjkiIHkyPSI1MDQuNiIgc3Ryb2tlPSIjM0ZBMzREIiBzdHJva2Utd2lkdGg9IjIuMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU4Mi45IiB5MT0iNDczLjciIHgyPSI1MTQuNCIgeTI9IjQzMy42IiBzdHJva2U9IiMyNjgwNDAiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTc2LjQiIHkxPSI0NzQuOSIgeDI9IjUxNy43IiB5Mj0iNTAzLjgiIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NzYuNCIgeTE9IjQ3NC45IiB4Mj0iNTAzLjciIHkyPSI0NDQuNyIgc3Ryb2tlPSIjNUJCNTVGIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU3MC4wIiB5MT0iNDc2LjAiIHgyPSI1MTIuOSIgeTI9IjUwNi40IiBzdHJva2U9IiMyNjgwNDAiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTcwLjAiIHkxPSI0NzYuMCIgeDI9IjUyMi4xIiB5Mj0iNDQ5LjMiIHN0cm9rZT0iIzFGNkUzMyIgc3Ryb2tlLXdpZHRoPSIyLjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NjMuNiIgeTE9IjQ3NS4xIiB4Mj0iNTExLjAiIHkyPSI0OTMuNiIgc3Ryb2tlPSIjMkU4QjNFIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU2My42IiB5MT0iNDc1LjEiIHgyPSI1MjMuMCIgeTI9IjQzNy44IiBzdHJva2U9IiMyNjgwNDAiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTU3LjEiIHkxPSI0NzQuMyIgeDI9IjUxMy44IiB5Mj0iNTA0LjgiIHN0cm9rZT0iIzNGQTM0RCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NTcuMSIgeTE9IjQ3NC4zIiB4Mj0iNTE2LjAiIHkyPSI0NTYuMCIgc3Ryb2tlPSIjMjY4MDQwIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU1MC43IiB5MT0iNDczLjQiIHgyPSI1MTQuMyIgeTI9IjUwMC43IiBzdHJva2U9IiMzRkEzNEQiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTUwLjciIHkxPSI0NzMuNCIgeDI9IjUyMy41IiB5Mj0iNDM5LjMiIHN0cm9rZT0iIzNGQTM0RCIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1NDQuMyIgeTE9IjQ3Mi42IiB4Mj0iNTA4LjciIHkyPSI1MDQuNCIgc3Ryb2tlPSIjNUJCNTVGIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjU0NC4zIiB5MT0iNDcyLjYiIHgyPSI1MTYuNCIgeTI9IjQzMy41IiBzdHJva2U9IiMxRjZFMzMiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTM3LjkiIHkxPSI0NzEuNyIgeDI9IjUwMi4yIiB5Mj0iNDkwLjUiIHN0cm9rZT0iIzJFOEIzRSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1MzcuOSIgeTE9IjQ3MS43IiB4Mj0iNTE0LjkiIHkyPSI0MzIuMyIgc3Ryb2tlPSIjNUJCNTVGIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjUzMS40IiB5MT0iNDcwLjkiIHgyPSI1MDEuMSIgeTI9IjQ4Ny43IiBzdHJva2U9IiM1QkI1NUYiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48bGluZSB4MT0iNTMxLjQiIHkxPSI0NzAuOSIgeDI9IjQ4OC43IiB5Mj0iNDUxLjIiIHN0cm9rZT0iIzVCQjU1RiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI1MjUuMCIgeTE9IjQ3MC4wIiB4Mj0iNDkzLjYiIHkyPSI0ODYuMCIgc3Ryb2tlPSIjNUJCNTVGIiBzdHJva2Utd2lkdGg9IjIuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjUyNS4wIiB5MT0iNDcwLjAiIHgyPSI1MDQuMiIgeTI9IjQyOS4yIiBzdHJva2U9IiMyNjgwNDAiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNzYwLjAsNDc4LjAgTDcxNS4wLDQ3MC4wIEw2NjguMCw0NTUuMCBMNjIyLjAsNDMyLjAgTDU4NS4wLDQwMi4wIEw1NTUuMCwzNjUuMCBMNTM1LjAsMzIwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdBNTIzMyIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNjU1LjAsNDUyLjAgTDYxNS4wLDQ2OC4wIEw1NzAuMCw0NzYuMCBMNTI1LjAsNDcwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZCNEEyRSIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4KPC9zdmc+" alt="بلدية ضهور الشوير وعين السنديانة"></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#services"><span lang="ar">الخدمات</span><span lang="en">Services</span></a>
+      <a href="#news"><span lang="ar">الأخبار</span><span lang="en">News</span></a>
+      <a href="#council"><span lang="ar">المجلس البلدي</span><span lang="en">Council</span></a>
+      <a href="#town"><span lang="ar">البلدة</span><span lang="en">The town</span></a>
+      <a href="#visit"><span lang="ar">زوروا الشوير</span><span lang="en">Visit</span></a>
+      <a href="#report"><span lang="ar">تقديم شكوى</span><span lang="en">Report a problem</span></a>
+    </nav>
+    <button class="lang" id="snowBtn" type="button" aria-pressed="true"><span aria-hidden="true">❄</span><span class="lbl"> <span lang="ar">الثلج</span><span lang="en">Snow</span></span></button>
+    <button class="lang" id="langBtn" type="button"><span lang="ar">English</span><span lang="en">العربية</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1><span lang="ar">الشوير وعين السنديانة</span><span lang="en">Choueir &amp; Ain El Sindianeh</span></h1>
+      <p><span lang="ar">الموقع الرسمي للبلدية: معاملاتك، أخبار البلدة، والمجلس البلدي في مكان واحد.</span><span lang="en">The municipality’s official site: your paperwork, town news and the municipal council in one place.</span></p>
+      <div class="alt"><span lang="ar">قضاء المتن · جبل لبنان</span><span lang="en">Matn District, Mount Lebanon</span></div>
+      <div class="xmas"><span class="star" aria-hidden="true">★</span><span lang="ar">ميلاد مجيد وعام سعيد</span><span lang="en">Merry Christmas and a happy new year</span></div>
+    </div>
+    <svg class="ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 150 C160 90 260 120 380 70 S620 40 760 95 S1020 60 1160 30 S1360 80 1440 60 V220 H0Z" fill="#14302A" opacity=".45"/>
+      <path d="M0 150 C160 90 260 120 380 70 S620 40 760 95 S1020 60 1160 30 S1360 80 1440 60" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <path d="M0 185 C200 140 330 170 470 125 S760 150 900 120 S1200 140 1300 110 S1420 130 1440 125 V220 H0Z" fill="#14302A" opacity=".75"/>
+      <g fill="#7FA08A" opacity=".7">
+        <path d="M120 175 l14 -40 l14 40z"/><path d="M142 178 l10 -28 l10 28z"/>
+        <path d="M560 160 l16 -46 l16 46z"/><path d="M588 166 l11 -30 l11 30z"/>
+        <path d="M1010 150 l15 -44 l15 44z"/><path d="M1036 156 l10 -30 l10 30z"/>
+        <path d="M1290 140 l13 -38 l13 38z"/>
+      </g>
+      <path d="M0 220 V205 C300 190 600 200 900 195 S1300 200 1440 196 V220Z" style="fill:var(--stone)"/>
+    </svg>
+  </section>
+
+  <div class="wrap desk" id="services">
+    <div class="desk-inner">
+      <h2><span lang="ar">بماذا نستطيع مساعدتك؟</span><span lang="en">How can we help?</span></h2>
+      <p class="sub"><span lang="ar">اختر الخدمة لمعرفة المستندات المطلوبة قبل زيارة البلدية.</span><span lang="en">Pick a service to see what to bring before you visit the town hall.</span></p>
+      <div class="services" id="svcList"></div>
+      <div class="svc-detail" id="svcDetail" hidden></div>
+    </div>
+  </div>
+
+  <section class="block" id="news">
+    <div class="wrap">
+      <h2><span lang="ar">أخبار وإعلانات</span><span lang="en">News and announcements</span></h2>
+      <p class="lede"><span lang="ar">قرارات المجلس، مواعيد الأشغال، والنشاطات في البلدة.</span><span lang="en">Council decisions, works schedules and what’s on in town.</span></p>
+      <div class="news" id="newsWrap"></div>
+      <article class="story" id="story-concert" hidden aria-labelledby="story-title">
+        <header class="story-head">
+          <p class="story-meta"><time datetime="2026-12-17"><span lang="ar">١٧ كانون الأول ٢٠٢٦</span><span lang="en">17 December 2026</span></time> · <span lang="ar">بقلم ماجدة داغر</span><span lang="en">By Magida Dagher</span></p>
+          <h3 id="story-title" dir="rtl">الميلاد وأوركسترا الشباب في ضهور الشوير برعاية بو صعب</h3>
+          <p class="story-dek" dir="rtl">والقوّاس: "الزمن الثقافي للبنان أثمن من أن نتركه رهينة الظروف"</p>
+          <p class="story-en" lang="en">Full article in Arabic.</p>
+        </header>
+        <div class="story-body" dir="rtl">
+          <p>ضمن سلسلة حفلات الموسم الميلادي التي يحييها المعهد الوطني العالي للموسيقى - الكونسرفاتوار في مختلف المناطق اللبنانية، وتجسيداً لاستراتيجيته الرامية إلى تطبيق اللامركزية الثقافية والموسيقية وترسيخ حضور المعهد في المحافظات والبلدات كافةً، احتضنت ضهور الشوير الأمسية الاحتفالية الميلادية «ترانيم النور والرجاء»، برعاية دولة نائب رئيس مجلس النواب الياس بو صعب، وبدعوة من رئيسة المعهد المؤلفة الموسيقية هبة القواس، ولجنة مهرجان عيد المغتربين في ضهور الشوير وعين السنديانة، وذلك ضمن فعاليات احتفالية «سنة وليد غلمية» (2026). أحيت الأمسية أوركسترا الشباب للموسيقى الشرق – عربية وكورال القسم الشرقي في المعهد بقيادة المايسترو فادي يعقوب، غناء كاترين غالي وشربل سعادة.</p>
+          <p>في أعالي المتن، حيث تتعانق غابات الصنوبر والسنديان مع الضباب الجبلي، وتفتح ضهور الشوير نوافذها على أفقٍ يمتد من القمم العالية حتى زرقة البحر، تتحول هذه البلدة المتنية العريقة إلى لوحة طبيعية تأسر الحواس وتلهم الروح. بين بيوتها الحجرية التراثية وهوائها النقي الذي يختزن عبق الأرض وذاكرة الفكر والإبداع، حملت الموسيقى رسالة الميلاد لتضيء فضاء البلدة بنغمات الأمل والحياة.</p>
+          <p>تحت قناطر كنيسة المخلّص للروم الملكيين الكاثوليك في ضهور الشوير، اجتمعت الموسيقى بالإيمان، وسط حضور رسمي وشعبي تقدمه راعي الاحتفال الأستاذ الياس بو صعب، ورئيس بلدية الشوير عين السنديانة السيد نعيم صوايا، إلى جانب فعاليات دينية، بلدية، ثقافية، واجتماعية، وممثلي الجهات الداعمة والشريكة، في لقاء أكّد أن الموسيقى تبقى المساحة الأرحب للقاء والرجاء.</p>
+          <p>تولّت تقديم الاحتفال نائبة رئيس مهرجان عيد المغتربين وعضو بلدية الشوير وعين السنديانة السيدة ريتا رحباني سعد، التي استهلت الأمسية بكلمة رحبت فيها بالحضور، ومما جاء فيها:</p>
+          <blockquote><p>"الميلاد ليس مجرد عيد نحتفل به كل سنة، الميلاد هو فرصة نجدد فيها إيماننا بالحياة وببعضنا، وبالأمل الذي لا يجب أن ينطفئ مهما قست علينا الأيام. الليلة، نحن لا نضيء شجرة الميلاد فحسب، بل نضيء معها شيئاً من أحلامنا، من ذكرياتنا، ومن إيماننا بغدٍ أجمل. كل ضوء في هذه الشجرة هو أمنية: أمنية لطفل يعيش بأمان، لشاب يحقق أحلامه في وطنه، لمغترب يعود ليلتقي بأهله، ولبنان يستعيد سلامه وفرحه. ولا شيء أجمل من الموسيقى لترافق هذه اللحظة. وللسنة الثانية، نفرح بمشاركة المعهد الوطني العالي للموسيقى برئاسة المؤلفة الموسيقية الدكتورة هبة القواس، المعهد الذي له تاريخ وجذور في بلدتنا، والذي نعتز بوجوده بيننا وبالرسالة الثقافية والفنية التي يحملها. كل الشكر لدولة الرئيس الياس بو صعب على محبته ودعمه الدائم لبلدته ولأهلها، ولبلدية الشوير وعين السنديانة برئاسة السيد نعيم صوايا وأعضاء المجلس البلدي، وللجنة عيد المغتربين وعلى رأسها السيد رجا صوايا، ولكل شخص ساهم من قلبه في صناعة هذه الفرحة".</p></blockquote>
+          <p>كما تخلّل الاحتفال كلمة لرئيس بلدية الشوير وعين السنديانة السيد نعيم صوايا، رحّب فيها بالحضور ووجّه تحية شكر وتقدير للمعهد الوطني العالي للموسيقى ورئيسته الدكتورة هبة القواس على هذه المبادرة الثقافية والموسيقية المميزة، تلتها كلمة لرئيس مهرجان عيد المغتربين السيد رجا صوايا، أكد فيها على رمزية هذا اللقاء الميلادي الذي يجمع أهالي البلدة والمغتربين على قيم الفن والفرح والرجاء.</p>
+          <p>ونظراً لغياب الدكتورة هبة القواس عن الأمسية بداعي السفر خارج لبنان، مثّلتها في الاحتفالية المستشارة الإعلامية في المعهد الوطني العالي للموسيقى ماجدة داغر، التي ألقت كلمة القواس بالنيابة عنها. وفي لفتة وفاء وتقدير لمسيرتها ودورها الريادي في نهضة الكونسرفاتوار ونشر الثقافة الموسيقية في المناطق اللبنانية، قدّمت لجنة المنظمين درعاً تقديرية للقواس، تسلّمتها عنها داغر من رئيس لجنة مهرجان المغتربين ورئيس البلدية.</p>
+          <p>وجاء في كلمة القواس:</p>
+          <blockquote>
+            <p>"لضهور الشوير جغرافيا تتجاوز تضاريسها، جغرافيا رسمتها عقولٌ مسكونة بالسؤال، وأجيالٌ جعلت من الفكر امتداداً لحرّية المكان. هنا، اقترن جمال الطبيعة بقلق المعرفة، واتّسعت آفاق الفكر باتّساع الأفق الذي تطلّ عليه هذه البلدة.</p>
+            <p>والموسيقى، في جوهرها، ضربٌ من هذا الارتحال، ففي نسيجها المتعدّد الأصوات، يحتفظ كلّ صوتٍ بفرادته، فيما يشارك في تكوين جمالٍ يتجاوز وجوده المنفرد.</p>
+            <p>كم كنت أتمنّى أن أكون بينكم في هذه الأمسية، لولا وجودي خارج لبنان. وإن غاب حضوري، فإنّ شيئاً منّي حاضرٌ في كلّ صوتٍ سيولد هنا الليلة، وفي كلّ تفصيلٍ من هذا اللقاء الذي بدأناه معاً العام الماضي، وأردناه موعداً سنويّاً تتجدّد فيه علاقتنا بضهور الشوير وأهلها."</p>
+          </blockquote>
+          <p>وتوجهت القواس إلى بو صعب قائلةً:</p>
+          <blockquote>
+            <p>"دولة الرئيس، يسعدني حضورك معنا مجدّداً في هذا اللقاء الذي نحرص على أن نمنحه استمراريّته، وأن يصبح جزءاً من الذاكرة الموسيقية والثقافية لضهور الشوير.</p>
+            <p>ولا يزال حاضراً في ذهني حديثنا العام الماضي، حين دعوتني إلى التفكير في مشروع موسيقيّ كبير لصيف ضهور الشوير، يجمع أوركسترات الكونسرفتوار وكورالاته وأصواتَه الغنائية وعازفيه المنفردين، في تظاهرة موسيقية واسعة تليق بهذا المكان وتاريخه وطموحه الثقافي.</p>
+            <p>وقد حالت الظروف التي مرّ بها لبنان دون تحقيق هذا المشروع في الصيف الماضي، لكنّ الفكرة بقيت حيّة في رؤيتنا، وأتطلّع إلى أن نمنحها معاً شكلها الموسيقيّ الكبير في صيف العام ٢٠٢٧".</p>
+          </blockquote>
+          <p>وتابعت:</p>
+          <blockquote>
+            <p>"وإلى صديقنا العزيز شادي سعد، وإلى Blue Sound التي ترافقنا في حفلاتنا ومشاريعنا الموسيقية، كلّ التقدير لهذه الشراكة التي تكتسب الليلة بُعداً أكثر حميميّة، فنحن في ضهور الشوير، أرض شادي وذاكرته الأولى.</p>
+            <p>منذ أن أعدنا الحياة إلى الكونسرفتوار، كان من صميم رؤيتنا أن تمتدّ الحياة الموسيقية إلى كلّ لبنان، وأن تتحرّك الموسيقى في جغرافيّته كلّها، من مدنه إلى قراه، ومن ساحله إلى جباله، فتستعيد الأمكنة حضورها في المشهد الثقافي الوطني، وتصبح جزءاً من حركة الإبداع فيه. إنّ انتقال أوركستراتنا وكورالاتنا وموسيقيّينا بين المناطق اللبنانية يرسم، مع كلّ لقاء، جغرافيا وجدانيّة لهذا الوطن، تتّصل فيها الأمكنة بعضها ببعض عبر تجربة جمالية مشتركة. ولعلّنا، بهذه الحركة الموسيقية المستمرّة، نعيد اكتشاف لبنان نفسه، ونستعيد معرفتنا ببعضنا بعضاً من خلال ما نصنعه معاً من جمال.</p>
+            <p>وها نحن، على الرغم من كلّ ما يحيط بنا من ظروفٍ وتحدّيات، نواصل حفلاتنا ومواسمنا ومشاريعنا بإيقاعٍ لا يتوقّف، لأنّ الزمن الثقافي للبنان أثمن من أن نتركه رهينةً للظروف."</p>
+          </blockquote>
+          <p>وأضافت القواس:</p>
+          <blockquote>
+            <p>"فالأوطان تعيش أيضاً بما تنتجه من جمال، وبما تحفظه من ذاكرة، وبقدرتها على ابتكار المعنى في أكثر لحظاتها هشاشة. وحين نواصل صناعة الموسيقى في لبنان، فإنّنا نحفظ شيئاً من جوهره، من صورته العميقة عن نفسه، ومن قدرته على أن يبقى مساحةً للقاء وتعدّد الأصوات. وللثقافة في حماية الأوطان قوّةٌ يصعب قياسها، فهي تصون في الإنسان ذلك الجزء الذي يستطيع أن يرى في الآخر امتداداً لإنسانيّته، وتحفظ للمجتمع قدرته على تخيّل مستقبلٍ مشترك، مهما تشظّى حاضره.</p>
+            <p>ولعلّ أجمل ما في أمسيتنا اليوم أنّ هذا المعنى يتجسّد في جيلٍ جديد من الموسيقيّين. فأوركسترا الشباب للموسيقى الشرق عربية، التي نستمع إليها الليلة، تحمل في تكوينها ملامح المستقبل الذي نعمل على بنائه في الكونسرفاتوار، مستقبلٌ يتسلّم فيه أبناؤنا إرثهم الموسيقيّ بمعرفةٍ ووعي، ويملكون أدوات تطويره وإعادة اكتشاف إمكاناته الجمالية. وما نسمعه من هؤلاء الشباب اليوم هو أيضاً بداية ما سنسمعه من لبنان غداً. ففي كلّ موهبة نرعاها، وفي كلّ موسيقيّ شاب نمنحه مساحةً للتعبير والإبداع، نضيف إلى مستقبل هذا الوطن صوتاً جديداً.</p>
+            <p>كلّ محبّتي وتقديري لهؤلاء الموسيقيّين الشباب، ولأصوات كورال القسم الشرقي، وللمايسترو فادي يعقوب، وللفنّانَين كاترين غالي وشربل سعادة، ولأساتذتنا الذين يضعون خبراتهم ومعارفهم في تكوين هذا الجيل، ولكلّ من أسهم في ولادة هذه الأمسية."</p>
+          </blockquote>
+          <p>وفي ختام الكلمات، ألقى راعي الاحتفال دولة الرئيس الياس بو صعب كلمة نابعة من القلب، جاء فيها:</p>
+          <blockquote>
+            <p>"شكراً للجميع، لكل من عمل بجهد ليل نهار على مدى اكثر من شهر لنشر الزينة في كل أرجاء ضهور الشوير، بعد أن حالت الظروف السنة الماضية دون ذلك.</p>
+            <p>أما اليوم فالجميع يقول إن في القلب غصّة: لأنّ جزءاً من أرضنا محتلّ، وفي القلب غصّة لأنّ أناساً من شعبنا تهجّروا، وقُصفت بيوتهم، ودُمّرت مدارسهم ومستشفياتهم، وفي القلب غصّة لأنّ الدولة مقصّرة، ولغاية اليوم لا نعرف كيف نتفاهم مع بعضنا بعضاً لنصل إلى حلّ مشترك. لا أحد يستطيع أن يلغي أحداً، هذه هي المسألة التي يجب أن نعرفها.</p>
+            <p>ولكننا اليوم في كنيسة المخلّص، وجئنا لنحتفل بعيد ميلاد المخلّص، ولبنان في أمسّ الحاجة إلى مخلّص اليوم. أتمنى أن نرى في هذا العيد فرصةً لكي تنتشر ثقافة التواصل بين بعضنا بعضاً، لأنّ قطع الطرقات ليس هو الحلّ، ودفع الناس إلى قطع الطرقات ليس هو الحلّ. في عام ٢٠١٩، كنتُ أول من يعترض على قطع الطرقات، والتعرّض للقوى الأمنية وللجيش كنا نعترض عليه، وبالمنطق نفسه اليوم نعترض عليه. ولكن لم يحصل حوار جدّي، والآن لا يحصل حوار جدّي. أتمنى بمناسبة عيد الميلاد أن نعطي أملاً لكلّ أهلنا وأطفالنا، وأن نتّفق بين بعضنا بعضاً، نريد أن نجد مخرجاً لهذه الأزمة الصعبة جداً، أكثر مما تتصورون، والتي نمرّ بها اليوم. لهذا أصررنا على أن نكون موجودين ونحتفل بعيد الميلاد، بعيد المخلّص، لأنّ الاحتفال لا يتعارض مع الأزمة التي نمرّ بها، هذا احتفال له معنى."</p>
+          </blockquote>
+          <p>وختم بو صعب:</p>
+          <blockquote><p>"شكراً للكونسرفتوار الوطني، اسمه الكونسرفتوار الوطني وهو فعلاً وطني، ونحن في ضهور الشوير مؤمنون بالوطنية الحقيقية. فشكراً للدكتورة هبة القواس، ونقول لها إننا على الوعد في السنة المقبلة".</p></blockquote>
+          <p>تألقت «أوركسترا الشباب للموسيقى الشرق-عربية» جنباً إلى جنب مع «كورال القسم الشرقي في الكونسرفتوار»، بقيادة المايسترو فادي يعقوب الذي أدار الدفة الموسيقية بحرفية عالية وحساسية مرهفة، ناسجاً حواراً بديعاً بين الآلات الشرقية والتوزيع الأوركسترالي المعاصر، ونجح المايسترو يعقوب في استنطاق أدقّ التفاصيل التعبيرية لدى العازفين والكورال، محوّلاً الأداء الجماعي إلى لوحة موسيقية متكاملة الإحساس والانضباط. وأضفى الحضور الراقي والأنيق للفنانة الأستاذة في الكونسرفتوار كاترين غالي صاحبة الصوت الدافئ والمميز، والصوت الهادر للأستاذ الفنان شربل سعادة، عمقاً وجدانياً على الأمسية، حيث تنقّلا بين خشوع الترتيل ودفء الأغنية الميلادية بمرافقة هارمونية متقنة من الكورال.</p>
+          <p>قدّمت الأمسية برنامجاً غنياً جمع التراتيل الكنسية والريبرتوار الرحباني والميلادي العالمي، بإعداد وتوليف أوركسترالي لكل من المايسترو فادي يعقوب، روي الناشف، الأب فادي طوق، مانويل الكسرواني، ووجدي بو دياب.</p>
+          <p>لتُختتم الأمسية على وقع تصفيق حار أكّد أن الموسيقى في لبنان ستظل مساحة للقاء والنور والرجاء. تلت الأمسية إضاءة شجرة الميلاد في وسط البلدة بحضور حشد شعبي كبير.</p>
+        </div>
+        <h4 class="gal-title"><span lang="ar">صور الأمسية</span><span lang="en">Photos from the evening</span></h4>
+        <div class="gallery" id="gallery"></div>
+        <button class="btn story-close" type="button" id="storyClose"><span lang="ar">إغلاق الخبر</span><span lang="en">Close story</span></button>
+      </article>
+    </div>
+  </section>
+
+  <section class="block social" id="social">
+    <div class="wrap">
+      <h2><span lang="ar">تابعوا البلدية</span><span lang="en">Follow the municipality</span></h2>
+      <p class="lede"><span lang="ar">آخر ما نشرته البلدية على فيسبوك، وتابعونا على إنستغرام.</span><span lang="en">The latest from the municipality on Facebook, and follow us on Instagram.</span></p>
+      <div class="fbrow">
+      <div class="gframe" id="fbFrame"><div class="fbph"><div class="ph"></div><div class="ln"></div><div class="ln s"></div><div class="ph"></div></div></div>
+      <div class="follow">
+        <a class="gbtn" href="https://www.instagram.com/shweir_municipality/" target="_blank" rel="noopener">Instagram <small dir="ltr">@shweir_municipality</small></a>
+        <a class="gbtn" href="https://www.facebook.com/shweirmunicipality" target="_blank" rel="noopener">Facebook <small dir="ltr">@shweirmunicipality</small></a>
+      </div>
+      </div>
+      <p class="snap" id="snap" hidden><span lang="ar">يظهر هنا شريط صفحة البلدية على فيسبوك مباشرة على الموقع الرسمي، ويتحدّث تلقائياً.</span><span lang="en">The municipality’s Facebook timeline shows here live on the official website, and updates itself.</span></p>
+    </div>
+  </section>
+
+  <section class="block" id="council">
+    <div class="wrap">
+      <h2><span lang="ar">المجلس البلدي واللجان</span><span lang="en">Municipal council and committees</span></h2>
+      <p class="lede"><span lang="ar">لجان المجلس البلدي ورؤساؤها وأعضاؤها.</span><span lang="en">The council’s committees, their chairs and members.</span></p>
+      <div class="mayor">
+        <div class="avatar has-photo"><img src="data:image/jpeg;base64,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" alt="رئيس البلدية نعيم شفيق صوايا" data-alt-ar="رئيس البلدية نعيم شفيق صوايا" data-alt-en="Mayor Naim Chafic Sawaya"></div>
+        <div><b><span lang="ar">رئيس البلدية</span><span lang="en">Mayor</span></b><span><span lang="ar">نعيم شفيق صوايا</span><span lang="en">Naim Chafic Sawaya</span></span></div>
+      </div>
+      <div class="csearch"><input id="cq" type="search" autocomplete="off" aria-label="Search"></div>
+      <div class="clist" id="committeeRows"></div>
+      <p class="cnone" id="cnone" hidden><span lang="ar">لا نتائج.</span><span lang="en">No matches.</span></p>
+    </div>
+  </section>
+
+  <section class="block" id="town">
+    <div class="wrap">
+      <h2><span lang="ar">عن البلدة</span><span lang="en">About the town</span></h2>
+      <div class="town">
+        <div>
+          <p><span lang="ar">تقع الشوير وعين السنديانة في أعالي المتن، بين غابات الصنوبر والبيوت الحجرية القديمة. عُرفت البلدة لعقود كمصيف يقصده أهل بيروت والمغتربون كل صيف.</span><span lang="en">Choueir and Ain El Sindianeh sit high in the Matn, among pine forests and old stone houses. For decades the town has been a summer retreat for families from Beirut and for returning emigrants.</span></p>
+          <details class="more"><summary><span lang="ar">اقرأ المزيد</span><span lang="en">Read more</span></summary>
+            <p><span lang="ar">يحمل اسم عين السنديانة ذكرى نبع وسنديانة كانا ملتقى الأهالي. واليوم تعمل البلدية على حماية الأحراج، تحسين نوعية الهواء، والحفاظ على الطابع التراثي للبلدة.</span><span lang="en">Ain El Sindianeh takes its name from a spring and an oak tree where residents used to gather. Today the municipality works to protect the forests, improve air quality and keep the town’s heritage character.</span></p>
+          </details>
+          <ul class="places" id="placesList"></ul>
+        </div>
+        <dl class="facts">
+          <div><dt><span lang="ar">القضاء</span><span lang="en">District</span></dt><dd><span lang="ar">المتن</span><span lang="en">Matn</span></dd></div>
+          <div><dt><span lang="ar">المحافظة</span><span lang="en">Governorate</span></dt><dd><span lang="ar">جبل لبنان</span><span lang="en">Mount Lebanon</span></dd></div>
+          <div><dt><span lang="ar">الارتفاع</span><span lang="en">Altitude</span></dt><dd><span lang="ar">حوالي ١٢٠٠ م</span><span lang="en">About 1,200 m</span></dd></div>
+          <div><dt><span lang="ar">البعد عن بيروت</span><span lang="en">From Beirut</span></dt><dd><span lang="ar">نحو ٣٠ كلم</span><span lang="en">About 30 km</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="visit">
+    <div class="wrap">
+      <h2><span lang="ar">زوروا ضهور الشوير وعين السنديانة</span><span lang="en">Visit Shweir &amp; Ain El Sindianeh</span></h2>
+      <p class="lede"><span lang="ar">على ارتفاع ١٢٠٠ متر وعلى بعد نحو ٣٠ كلم من بيروت: سطوح القرميد، هواء الجبل، ودروب الصنوبر. كانت البلدة من أبرز مصايف لبنان الكبير، إلى جانب صوفر وبحمدون وعاليه، وفيها أربعة عشر فندقاً وعشرة مقاهٍ وثلاث صالات سينما.</span><span lang="en">At 1,200 m and about 30 km from Beirut: red-tiled roofs, mountain air and pine trails. In the Grand Liban era the town ranked with Sofar, Bhamdoun and Aley as a leading summer resort, with fourteen hotels, ten cafés and three cinemas.</span></p>
+      <div class="marks" id="marks"></div>
+      <div class="vtabs" id="vtabs" role="group" aria-label="Visitor guide"></div>
+      <div class="vcards" id="vcards"></div>
+    </div>
+  </section>
+
+  <section class="block" id="report">
+    <div class="wrap">
+      <h2><span lang="ar">تقديم شكوى أو بلاغ</span><span lang="en">Report a problem</span></h2>
+      <p class="lede"><span lang="ar">حفرة في الطريق، إنارة معطّلة، نفايات، أو تلوّث؟ أخبرنا وسنحيل الطلب إلى اللجنة المختصة.</span><span lang="en">A pothole, a broken streetlight, uncollected rubbish or pollution? Tell us and we’ll pass it to the right committee.</span></p>
+      <button class="btn" id="openReport" type="button" aria-expanded="false" aria-controls="reportForm"><span lang="ar">تقديم بلاغ</span><span lang="en">Report a problem</span></button>
+      <form class="report" id="reportForm" novalidate hidden>
+        <div>
+          <label for="cat"><span lang="ar">نوع المشكلة</span><span lang="en">Type of problem</span></label>
+          <select id="cat"></select>
+        </div>
+        <div>
+          <label for="where"><span lang="ar">المكان</span><span lang="en">Location</span></label>
+          <input id="where" type="text" autocomplete="off">
+        </div>
+        <div>
+          <label for="nm"><span lang="ar">الاسم</span><span lang="en">Your name</span></label>
+          <input id="nm" type="text" autocomplete="name">
+        </div>
+        <div>
+          <label for="ph"><span lang="ar">رقم الهاتف</span><span lang="en">Phone number</span></label>
+          <input id="ph" type="tel" autocomplete="tel" dir="ltr">
+        </div>
+        <div class="full">
+          <label for="desc"><span lang="ar">التفاصيل</span><span lang="en">Details</span></label>
+          <textarea id="desc"></textarea>
+          <p class="err" id="err"><span lang="ar">يرجى تعبئة المكان والتفاصيل ورقم الهاتف.</span><span lang="en">Add the location, details and a phone number so we can follow up.</span></p>
+        </div>
+        <div class="full"><button class="btn" type="submit"><span lang="ar">إرسال البلاغ</span><span lang="en">Send report</span></button></div>
+        <div class="confirm" id="confirm" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <button class="lb-x" type="button" id="lbX" aria-label="Close">×</button>
+  <button class="lb-nav lb-p" type="button" id="lbP" aria-label="Previous">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav lb-n" type="button" id="lbN" aria-label="Next">›</button>
+</div>
+<a href="#top" class="totop" id="toTop"><span aria-hidden="true">↑</span><span class="sr"><span lang="ar">إلى الأعلى</span><span lang="en">Back to top</span></span></a>
+<nav class="tabbar" id="tabbar" aria-label="App">
+  <a href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span lang="ar">الخدمات</span><span lang="en">Services</span></a>
+  <a href="#news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11v16H6a2 2 0 01-2-2V5a1 1 0 011-1zM16 8h4v10a2 2 0 01-4 0M7.5 8h5M7.5 12h5M7.5 16h3"/></svg><span lang="ar">الأخبار</span><span lang="en">News</span></a>
+  <a href="#council"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M3.5 19a5.5 5.5 0 0111 0M14.5 15.2A4.3 4.3 0 0121 19"/></svg><span lang="ar">المجلس</span><span lang="en">Council</span></a>
+  <a href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l5 7h-3l4 6H6l4-6H7zM12 16v5"/></svg><span lang="ar">زوروا</span><span lang="en">Visit</span></a>
+  <a href="#report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span lang="ar">شكوى</span><span lang="en">Report</span></a>
+</nav>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3><span lang="ar">مبنى البلدية</span><span lang="en">Town hall</span></h3><p><span lang="ar">ضهور الشوير، الساحة العامة</span><span lang="en">Main square, Dhour El Choueir</span></p></div>
+      <div><h3><span lang="ar">ساعات العمل</span><span lang="en">Opening hours</span></h3><p><span lang="ar">الاثنين – الجمعة (تُحدَّد)</span><span lang="en">Monday to Friday (hours to confirm)</span></p></div>
+      <div><h3><span lang="ar">تواصل معنا</span><span lang="en">Contact</span></h3><p><span lang="ar">هاتف:</span><span lang="en">Tel:</span> <a dir="ltr" href="tel:+9614390175" style="color:inherit">+961 4 390 175</a><br><span lang="ar">البريد الإلكتروني:</span><span lang="en">Email:</span> <a dir="ltr" href="mailto:info@shweir.gov.lb" style="color:inherit">info@shweir.gov.lb</a></p></div>
+    </div>
+    <p class="fine"><span lang="ar">نموذج أولي للعرض على المجلس البلدي. المحتوى قابل للتعديل.</span><span lang="en">Prototype for review by the municipal council. Content is a draft.</span></p>
+  </div>
+</footer>
+
+<script>
+// Version history: shown only in the Claude preview, or on the live site with #history at the end of the address
+if(/claude/i.test(location.hostname)||location.hash==='#history') document.documentElement.classList.add('show-versions');
+function openReport(){
+  const f=document.getElementById('reportForm'), b=document.getElementById('openReport');
+  f.hidden=false; b.hidden=true; b.setAttribute('aria-expanded','true');
+  document.getElementById('report').scrollIntoView(); document.getElementById('cat').focus({preventScroll:true});
+}
+document.getElementById('openReport').addEventListener('click',openReport);
+const D = (ar,en)=>`<span lang="ar">${ar}</span><span lang="en">${en}</span>`;
+const ico = {
+  home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',
+  build:'<path d="M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5"/>',
+  coin:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/>',
+  shop:'<path d="M4 9l2-5h12l2 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/>',
+  flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  hall:'<path d="M3 21h18M5 21V10M19 21V10M12 3l9 5H3zM9 21v-6h6v6"/>'
+};
+const services = [
+  {i:'home', t:D('إفادة سكن','Residence certificate'), s:D('للمقيمين في نطاق البلدية','For residents within the municipality'),
+   need:[D('صورة عن الهوية','Copy of your ID'),D('عقد إيجار أو سند ملكية','Lease or title deed'),D('إيصال آخر رسوم بلدية','Latest municipal fee receipt')]},
+  {i:'build', t:D('رخصة بناء أو ترميم','Building or renovation permit'), s:D('تقديم الطلب ومتابعته','Apply and track your file'),
+   need:[D('إفادة عقارية حديثة','Recent land registry statement'),D('خرائط موقّعة من مهندس','Plans signed by an engineer'),D('موافقة نقابة المهندسين','Order of Engineers approval')]},
+  {i:'coin', t:D('الرسوم البلدية','Municipal fees'), s:D('الاستعلام والدفع','Check what you owe and pay'),
+   need:[D('رقم العقار أو المحل','Property or shop number'),D('صورة عن الهوية','Copy of your ID')]},
+  {i:'shop', t:D('ترخيص محل تجاري','Shop licence'), s:D('فتح محل أو تجديد الترخيص','Open a shop or renew a licence'),
+   need:[D('عقد إيجار المحل','Shop lease'),D('السجل التجاري','Commercial register'),D('صورة عن الهوية','Copy of your ID')]},
+  {i:'flag', t:D('شكوى أو بلاغ','Report a problem'), s:D('طرقات، نفايات، إنارة، تلوّث','Roads, rubbish, lighting, pollution'), link:'#report'},
+  {i:'hall', t:D('حجز قاعة أو ملعب','Book a hall or sports ground'), s:D('للمناسبات والنشاطات','For events and activities'),
+   need:[D('التاريخ والمدة','Date and duration'),D('نوع النشاط وعدد الحضور','Type of event and number of guests')]}
+];
+const svcList = document.getElementById('svcList'), svcDetail = document.getElementById('svcDetail'), btns = [];
+services.forEach((x,n)=>{
+  const b = document.createElement('button');
+  b.className='svc'; b.type='button';
+  b.innerHTML=`<span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ico[x.i]}</svg></span><span><span class="svc-t">${x.t}</span><span class="svc-s">${x.s}</span></span>`;
+  btns.push(b);
+  b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',()=>{
+    if(x.link){openReport();return;}
+    const again = !svcDetail.hidden && svcDetail.dataset.n==n;
+    btns.forEach(o=>o.setAttribute('aria-expanded','false'));
+    if(again){svcDetail.hidden=true;return;}
+    svcDetail.dataset.n=n;
+    svcDetail.innerHTML=`<h3>${x.t}</h3><strong>${D('المستندات المطلوبة:','What to bring:')}</strong><ul>${x.need.map(r=>`<li>${r}</li>`).join('')}</ul><p class="note">${D('اللائحة أولية وتؤكدها أمانة سر البلدية.','Draft list, to be confirmed by the municipal secretariat.')}</p>`;
+    const cols=getComputedStyle(svcList).gridTemplateColumns.split(' ').length;
+    btns[Math.min(btns.length-1, Math.floor(n/cols)*cols+cols-1)].after(svcDetail);
+    b.setAttribute('aria-expanded','true'); svcDetail.hidden=false;
+    svcDetail.scrollIntoView({block:'nearest'});
+  });
+  svcList.appendChild(b);
+});
+
+const news = [
+  {d:D('٢٠ تشرين الثاني ٢٠٢٦','20 November 2026'), t:D('خطة إزالة الثلوج لشتاء ٢٠٢٦–٢٠٢٧','Snow-clearing plan for winter 2026–27'),
+   p:D('فرق الأشغال جاهزة على مدار الساعة، مع خط ساخن للطرقات المقطوعة وأولوية لطرقات المدارس.','Works crews will be on call around the clock, with a hotline for blocked roads and school routes cleared first.')},
+  {d:D('١٢ تشرين الثاني ٢٠٢٦','12 November 2026'), t:D('مراقبة نوعية الهواء قرب المصانع','Air quality monitoring near factories'),
+   p:D('لجنة مراقبة المصانع تبدأ بقياس نوعية الهواء، وستُنشر النتائج دورياً.','The factory monitoring committee has started measuring air quality, with results to be published regularly.')},
+  {d:D('٥ تشرين الثاني ٢٠٢٦','5 November 2026'), t:D('سوق الميلاد في ساحة البلدة','Christmas market in the town square'),
+   p:D('حرفيون ومنتجات محلية ونشاطات للأطفال. التسجيل للعارضين مفتوح.','Local crafts, produce and activities for children. Stallholder registration is open.')}
+];
+document.getElementById('newsWrap').innerHTML =
+  `<article class="lead-story feature">
+     <img class="cover" src="news/concert-01-t.jpg" srcset="news/concert-01-t.jpg 640w, news/concert-01.jpg 1600w" sizes="(max-width:820px) 100vw, 620px" alt="" width="640" height="426">
+     <div class="lead-body">
+       <time datetime="2026-12-17">${D('١٧ كانون الأول ٢٠٢٦','17 December 2026')}</time>
+       <h3>${D('الميلاد وأوركسترا الشباب في ضهور الشوير برعاية بو صعب','Christmas with the Youth Orchestra in Dhour Choueir')}</h3>
+       <p>${D('أمسية «ترانيم النور والرجاء» في كنيسة المخلّص مع أوركسترا الشباب للموسيقى الشرق-عربية وكورال الكونسرفاتوار، تلتها إضاءة شجرة الميلاد في وسط البلدة.','“Hymns of Light and Hope” at the Church of the Saviour, with the Conservatory’s Youth Orchestra for Eastern Arab Music and its Eastern choir, followed by the lighting of the Christmas tree in the town centre.')}</p>
+       <button class="readbtn" type="button" id="storyOpen" aria-controls="story-concert" aria-expanded="false">${D('اقرأ الخبر كاملاً مع الصور','Read the full story and photos')}</button>
+     </div>
+   </article>
+   <div><p class="sample-note">${D('الأخبار أدناه تجريبية.','The items below are sample news.')}</p>
+   <ul class="news-list">${news.map(n=>`<li><details><summary><time>${n.d}</time><h3>${n.t}</h3></summary><p>${n.p}</p></details></li>`).join('')}</ul></div>`;
+{
+const story=document.getElementById('story-concert'), openB=document.getElementById('storyOpen'), gal=document.getElementById('gallery');
+const shots=[
+  D('المايسترو فادي يعقوب يقود أوركسترا الشباب','Maestro Fadi Yacoub conducts the Youth Orchestra'),
+  D('الغناء: كاترين غالي وشربل سعادة','Vocals: Catherine Ghali and Charbel Saadeh'),
+  D('الحضور في كنيسة المخلّص','The audience at the Church of the Saviour'),
+  D('من كلمات الاحتفال','Speeches at the celebration'),
+  D('من كلمات الاحتفال','Speeches at the celebration'),
+  D('من كلمات الاحتفال','Speeches at the celebration'),
+  D('من كلمات الاحتفال','Speeches at the celebration'),
+  D('الدرع التقديرية المقدَّمة للدكتورة هبة القواس','The tribute plaque for Dr Hiba Al Kawas'),
+  D('الفنانون والمنظّمون في ختام الأمسية','Performers and organisers at the end of the evening')
+];
+const src=(i,t)=>`news/concert-${String(i+1).padStart(2,'0')}${t?'-t':''}.jpg`;
+let built=false;
+function openStory(){
+  if(!built){ gal.innerHTML=shots.map((c,i)=>`<button type="button" class="shot" data-i="${i}"><img src="${src(i,1)}" alt="" loading="lazy" width="640" height="426"><span class="cap">${c}</span></button>`).join(''); built=true; }
+  story.hidden=false; openB.setAttribute('aria-expanded','true'); story.scrollIntoView({block:'start'});
+}
+openB.addEventListener('click',openStory);
+document.getElementById('storyClose').addEventListener('click',()=>{story.hidden=true; openB.setAttribute('aria-expanded','false'); document.getElementById('news').scrollIntoView({block:'start'});});
+const lb=document.getElementById('lb'), img=document.getElementById('lbImg'), cap=document.getElementById('lbCap');
+let cur=0, last=null;
+function show(i){ cur=(i+shots.length)%shots.length; img.src=src(cur,0); cap.innerHTML=shots[cur]; img.alt=cap.textContent; }
+function openLb(i){ last=document.activeElement; show(i); lb.hidden=false; document.body.style.overflow='hidden'; document.getElementById('lbX').focus(); }
+function closeLb(){ lb.hidden=true; document.body.style.overflow=''; last&&last.focus(); }
+gal.addEventListener('click',e=>{const b=e.target.closest('.shot'); if(b) openLb(+b.dataset.i);});
+document.getElementById('lbX').addEventListener('click',closeLb);
+document.getElementById('lbP').addEventListener('click',()=>show(cur-1));
+document.getElementById('lbN').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb) closeLb();});
+addEventListener('keydown',e=>{ if(lb.hidden) return; const rtl=document.documentElement.dir==='rtl';
+  if(e.key==='Escape') closeLb(); else if(e.key==='ArrowRight') show(cur+(rtl?-1:1)); else if(e.key==='ArrowLeft') show(cur+(rtl?1:-1)); });
+}
+
+
+// v1.17 – Facebook Page Plugin (official embed, updates itself)
+const FB_PAGE='https://www.facebook.com/shweirmunicipality';
+{
+const box=document.getElementById('fbFrame'), note=document.getElementById('snap');
+const sandboxed=/claude/i.test(location.hostname); // only the Claude preview blocks the frame
+if(sandboxed){ note.hidden=false; }
+else {
+  const w=Math.max(180,Math.min(500,Math.floor(box.clientWidth-20)));
+  const h=window.innerWidth<820?520:620;
+  const q=new URLSearchParams({href:FB_PAGE,tabs:'timeline',width:w,height:h,small_header:'true',adapt_container_width:'true',hide_cover:'false',show_facepile:'false'});
+  const f=document.createElement('iframe');
+  f.src='https://www.facebook.com/plugins/page.php?'+q; f.width=w; f.height=h; f.loading='lazy';
+  f.title='Facebook – Municipality of Shweir – Ain El Sindianeh';
+  f.setAttribute('scrolling','no'); f.setAttribute('allow','encrypted-media; picture-in-picture; web-share');
+  box.replaceChildren(f);
+}
+}
+
+const P = {
+  mayor:D('نعيم صوايا (رئيس البلدية)','Naim Sawaya (Mayor)'), hisham:D('هشام جرداق','Hisham Jardak'), rachid:D('رشيد الرحباني','Rachid Rahbani'), raymond:D('ريمون الحلبي','Raymond Halabi'),
+  rana:D('رنى حريق','Rana Harik'), adel:D('عادل عون','Adel Aoun'), rita:D('ريتا الرحباني سعد','Rita Rahbani Saad'), jihane:D('جهان بو سمرا','Jihane Bou Samra'), rabih:D('ربيع بعقليني','Rabih Baaklini'),
+  zeina:D('زينة عبد الأحد','Zeina Abdel Ahad'), elias:D('الياس خنيصر','Elias Khonaysser'), wissam:D('وسام زغيب','Wissam Zgheib'), ramzi:D('رمزي مجاعص','Ramzi Majaes'), gladys:D('غلاديس بركات بو صعب','Gladys Barakat Bou Saab')
+};
+const committees = [
+  [D('لجنة الأشغال','Public works'),'hisham',['rachid','raymond']],
+  [D('لجنة البيئة','Environment'),'rana',['adel','rita','jihane']],
+  [D('لجنة التربية','Education'),'jihane',['rabih','zeina','rita','rana']],
+  [D('لجنة الصحة','Health'),'rita',['jihane','zeina','rabih']],
+  [D('لجنة مراقبة المصانع','Factory monitoring'),'elias',['wissam','rabih']],
+  [D('لجنة المعلوماتية والتكنولوجيا','IT and technology'),'adel',['rabih']],
+  [D('اللجنة القانونية','Legal'),'ramzi',['zeina']],
+  [D('لجنة الرياضة','Sports'),'zeina',['wissam','rabih','jihane','rana']],
+  [D('لجنة مراقبة رخص البناء','Building permit oversight'),'mayor',['hisham','elias']],
+  [D('لجنة التجار','Merchants'),'rachid',['gladys','raymond']],
+  [D('لجنة الاغتراب','Diaspora'),'mayor',['ramzi','rita','elias','adel']],
+  [D('لجنة العلاقات العامة','Public relations'),'gladys',['hisham','raymond']]
+];
+const cRows=document.getElementById('committeeRows');
+cRows.innerHTML = committees.map(([n,c,m])=>
+  `<details class="cmt"><summary><span class="cn">${n}</span><span class="cc">${D('الرئيس: ','Chair: ')}${P[c]}</span></summary><div class="cm"><b>${D('الأعضاء','Members')}</b>${m.map(k=>P[k]).join('<span lang="ar">، </span><span lang="en">, </span>')}</div></details>`).join('');
+cRows.querySelectorAll('.cmt').forEach(d=>d.dataset.s=d.textContent.toLowerCase());
+document.getElementById('cq').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase(); let hits=0;
+  cRows.querySelectorAll('.cmt').forEach(d=>{const ok=!q||d.dataset.s.includes(q); d.hidden=!ok; d.open=!!q&&ok; if(ok)hits++;});
+  document.getElementById('cnone').hidden=hits>0;
+});
+
+document.getElementById('placesList').innerHTML = [
+  [D('غابات الصنوبر','Pine forests'),'hike'], [D('الكنائس والأديرة','Churches and monasteries'),'marks'],
+  [D('البيوت التراثية','Heritage houses'),'marks'], [D('مسارات المشي','Hiking trails'),'hike'], [D('نبع عين السنديانة','Ain El Sindianeh spring'),'hike']
+].map(([x,go])=>`<li><button type="button" data-go="${go}">${x}</button></li>`).join('');
+document.getElementById('placesList').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-go]'); if(!b) return;
+  if(b.dataset.go==='marks'){ document.getElementById('marks').scrollIntoView({block:'start'}); return; }
+  if(window.showGuide) window.showGuide(b.dataset.go);
+  document.getElementById('vtabs').scrollIntoView({block:'start'});
+});
+
+{
+const marks = [
+  ['1525', D('كنيسة السيدة','El Saïdeh Church'), D('كنيسة تاريخية بجانب سنديانة معمّرة في قلب البلدة.','Landmark church beside a centuries-old oak tree at the heart of the village.')],
+  ['1696', D('دير مار يوحنا الصابغ (الخنشارة)','Saint John the Baptist Monastery (Khenchara)'), D('على مقربة من البلدة في الخنشارة: الدير الأم للرهبنة الباسيلية الشويرية، وفيه أنشأ عبد الله زاخر سنة ١٧٣٣ أول مطبعة بالحرف العربي المتحرك في لبنان.','Just outside the town, in Khenchara: motherhouse of the Basilian Chouerite Order, where Abdallah Zakher set up Lebanon’s first Arabic movable-type press in 1733.')],
+  ['1905', D('فندق نيو سنترال','Hotel New Central'), D('فندق مرمّم من الحقبة الجميلة استقبل باشوات من مصر وتركيا في عزّ أيام الاصطياف.','A restored belle-époque hotel that hosted Egyptian and Turkish pashas at the height of the resort era.')],
+  [D('البلدة القديمة','Old town'), D('السوق والأدراج','The souk and village stairs'), D('أزقّة وأدراج مرصوفة بالحجر تصل ضهور الشوير بالشوير.','Stone-paved alleys and staircases linking Dhour Choueir with Choueir below.')]
+];
+document.getElementById('marks').innerHTML = marks.map(([y,t,p])=>`<article class="mark"><span class="yr">${y}</span><h3>${t}</h3><p>${p}</p></article>`).join('');
+
+const guide = {
+  eat:{l:D('مطاعم ومقاهٍ','Places to eat'), items:[
+    [D('مطعم السد','Al Sad Restaurant'), D('بجانب السد مع مزرعة غزلان وبركة سمك: اصطد سمكة الترويت بنفسك وتُطبخ لك. مطبخ لبناني بيتي، والهندبة طبق المائدة المفضّل.','Beside a dam with a deer farm and fish pond: catch your own trout and they cook it for you. Homestyle Lebanese food; the hindbeh is the table favourite.'), D('لبناني · للعائلات','Lebanese · Family pick')],
+    [D('كركة الحاج','Karket el Haj'), D('صالة حجرية على طراز الأسواق القديمة مع كركة عرق تقليدية معروضة. أطباق لبنانية سخية وبأسعار معقولة، داخلاً وخارجاً.','Stone dining room styled after the old souks, with a traditional arak still on display. Generous, affordable Lebanese food, indoors and out.'), D('لبناني · تراثي','Lebanese · Heritage')],
+    [D('ذا بوتشرز كريب','The Butcher’s Crib'), D('مشاوي في بناء حجري دافئ في قلب ضهور الشوير: ضلوع مدخّنة وستيك وبرغر. يُنصح بالحجز في عطلة الأسبوع.','Warm stone grill house in the heart of Dhour Choueir: smoked ribs, steaks and burgers. Book ahead at weekends.'), D('مشاوي · الحجز مستحسن','Grill · Booking advised')],
+    [D('فورست روز','Forest Rose'), D('مقهى على مدرّجات بين الشوير وعين السنديانة يطلّ على الوادي الحرجي. معروف بالكروفل والعصائر الطازجة.','Terraced café between Choueir and Ain El Sindianeh overlooking the forested valley. Known for croffles and fresh smoothies.'), D('مقهى · إطلالة على الغابة','Café · Forest view')],
+    [D('بيتستوب كوفي شوب','PitStop Coffee Shop'), D('مقهى هادئ على طريق بولونيا: إسبريسو وكرواسان طازج وجوّ مناسب للعمل.','A relaxed coffee spot on Bologna Road: good espresso, fresh croissants and room to work.'), D('مقهى · مناسب للعمل','Café · Work-friendly')],
+    [D('جورجيو بيتزا هاوس','Giorgio’s Pizza House'), D('بيتزا سخية الحشوة على الطريق العام، مع تراس في حديقة مسقوفة لأمسيات الصيف.','Generously topped pizza on the main road, with a covered garden terrace for summer evenings.'), D('إيطالي · حديقة','Italian · Garden terrace')],
+    [D('برطاطا','Bartata'), D('بطاطا مشوية وبرغر بلا تكلّف مع إطلالة رائعة. خذ معك غطاءً لأمسيات التراس الباردة.','No-frills baked potatoes and burgers with a great view. Bring a blanket for cool evenings on the terrace.'), D('خفيف · إطلالة','Casual · Great view')]
+  ]},
+  hike:{l:D('مسارات المشي','Hiking trails'), items:[
+    [D('درج الكنيسة وحلقة الغابة','Church Stairs and Forest Loop'), D('يبدأ من الدرج بجانب كنيسة ضهور الشوير ومعلَّم بالأزرق طوال الطريق، بين دروب الصنوبر وأدراج البلدة القديمة.','Starts at the stairs beside Dhour Choueir’s church, blue-marked all the way, through pine track and old village stairways.'), D('سهل · للعائلات','Easy · Family pick')],
+    [D('حرف مراد – تلّة العميد','Harf Mourad to Imayd Hill'), D('مسار على الحافة عبر غابة صنوبر كثيفة صعوداً نحو تلّة العميد، مع إطلالات واسعة على الوديان.','A ridge trail through dense pine woodland up to Imayd Hill, with wide views over the valleys.'), D('متوسط · إطلالة','Moderate · Panoramic')],
+    [D('المخلّص – تلّة العميد','Al-Moukhalles to Imayd Hill'), D('يبدأ من كنيسة المخلّص ويلتفّ عبر الصنوبر ليلتقي بمسار حرف مراد عند تلّة العميد.','Starts at the Al-Moukhalles church and winds through the pines to meet the Harf Mourad trail at Imayd Hill.'), D('متوسط · انطلاق من كنيسة','Moderate · Church start')],
+    [D('عين السنديانة – نهر أبو داود','Ain El Sindianeh to Abou Daoud River'), D('درب رملي سهل يصل عين السنديانة بنهر أبو داود، مناسب للأطفال.','A gentle sandy track from Ain El Sindianeh down to the Abou Daoud river, good for children.'), D('سهل · للأطفال','Easy · Kid friendly')],
+    [D('حلقة الغواب وتلّة العميد','Ghwab and Tallet Ameid Loop'), D('من الساحة عبر طريق ترابية تمرّ بالمغاور القديمة والسوق، تعبر ثلاثة ينابيع، ثم تصعد درجاً طويلاً إلى أكبر شجرة قطلب في البلدة.','From the main square along a dirt road past old caves and the souk, across three springs, then up a long staircase to the village’s largest strawberry tree.'), D('متوسط · مغاور وينابيع','Moderate · Caves and springs')]
+  ]},
+  do:{l:D('نشاطات','Things to do'), items:[
+    [D('اصطد سمكتك','Catch your own trout'), D('اصطد سمكة الترويت من بركة مطعم السد واطلب طبخها كما تحب. نشاط محبّب للعائلات.','Fish your own trout from the pond at Al Sad, then have it cooked to order. A favourite with families.'), D('لكل الأعمار','All ages')],
+    [D('الدراجة في غابة الصنوبر','Cycle the pine forest'), D('الطرقات الترابية ودروب الغابة حول ضهور الشوير وعين السنديانة، على دراجة.','Ride the dirt roads and forest tracks around Dhour Choueir and Ain El Sindianeh.'), D('دروب البلدة','Village trails')],
+    [D('تجوّل في السوق القديم','Wander the old souk'), D('أزقّة حجرية وبيوت بقناطر تصل ضهور الشوير بالشوير. الأجمل أن تكتشفها مشياً على الأدراج.','Stone alleys and arched houses linking Dhour Choueir to Choueir, best explored slowly, on foot.'), D('على مهلك','Self-paced')]
+  ]},
+  events:{l:D('مواسم ومهرجانات','Events'), items:[
+    [D('مهرجان الصيف والمغتربين','Summer and Emigrants Festival'), D('المهرجان الأبرز في البلدة تكريماً للمغتربين: حفلات ولقاءات في الهواء الطلق وانتخاب ملكة جمال المغتربين.','The town’s flagship festival honouring its emigrants: concerts, open-air gatherings and the Miss Emigrants election.'), D('تموز','July')],
+    [D('كرنفال المغتربين','Emigrants Carnival'), D('كرنفال سنوي يحتفي بجذور البلدة في الاغتراب، بالموسيقى والمواكب في الساحة والشوارع القديمة.','A yearly carnival celebrating the town’s diaspora, with music and processions in the square and old streets.'), D('آب','August')],
+    [D('مهرجان الميلاد','Christmas Festival'), D('معارض ونشاطات موسمية حول وسط البلدة حين ترتدي ضهور الشوير حلّتها البيضاء.','Seasonal exhibitions and activities around the town centre as Dhour Choueir puts on its white coat.'), D('كانون الأول','December')],
+    [D('معارض المركز الثقافي','Community centre exhibitions'), D('مكتبة المركز الثقافي في الشوير تضم مراجع للأبحاث وتستضيف معارض دورية مفتوحة للجميع.','The Shweir community centre library holds research material and hosts regular exhibitions open to all.'), D('على مدار السنة','All year')]
+  ]}
+};
+const mapQ = {'Al Sad Restaurant':'33.9108125,35.7191875','Karket el Haj':'33.9130625,35.7104375','Bartata':'33.9130621,35.7093938','Forest Rose':'33.9119375,35.7145625','The Butcher’s Crib':'33.9093428,35.7034699','Giorgio’s Pizza House':'33.9107631,35.705922','PitStop Coffee Shop':'33.9066025,35.712975','Church Stairs and Forest Loop':'33.9116987,35.7125418'};
+const mapBtn = t => { const k=Object.keys(mapQ).find(n=>t.includes('<span lang="en">'+n+'</span>')); return k ? `<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=${mapQ[k]}" target="_blank" rel="noopener">${D('الخريطة','Map')} ↗</a>` : ''; };
+const vtabs = document.getElementById('vtabs'), vcards = document.getElementById('vcards');
+function showGuide(k){
+  vtabs.querySelectorAll('.vtab').forEach(b=>b.setAttribute('aria-pressed', b.dataset.k===k));
+  vcards.innerHTML = guide[k].items.map(([t,p,g])=>`<article class="vcard"><h3>${t}</h3><p>${p}</p><div class="tagrow"><span class="tag">${g}</span>${mapBtn(t)}</div></article>`).join('');
+}
+vtabs.innerHTML = Object.entries(guide).map(([k,v])=>`<button class="vtab" type="button" data-k="${k}" aria-pressed="false">${v.l}<span class="n">${v.items.length}</span></button>`).join('');
+vtabs.addEventListener('click',e=>{const b=e.target.closest('.vtab'); if(b) showGuide(b.dataset.k);});
+showGuide('eat');
+window.showGuide=showGuide;
+
+}
+
+{
+const tabs=[...document.querySelectorAll('#tabbar a')];
+const secs=tabs.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const tabObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>tabObs.observe(s));
+}
+
+const cats = [['طرقات وحفر','Roads and potholes'],['نفايات','Rubbish collection'],['إنارة عامة','Street lighting'],['مياه','Water'],['تلوّث أو ضجيج','Pollution or noise'],['غير ذلك','Something else']];
+function fillCats(lang){
+  const s=document.getElementById('cat'), v=s.selectedIndex;
+  s.innerHTML=cats.map(c=>`<option>${lang==='ar'?c[0]:c[1]}</option>`).join('');
+  if(v>=0) s.selectedIndex=v;
+}
+
+function setLang(l){
+  const h=document.documentElement;
+  h.lang=l; h.dir = l==='ar'?'rtl':'ltr';
+  fillCats(l);
+  document.getElementById('cq').placeholder = l==='ar' ? 'ابحث عن عضو أو لجنة' : 'Search a member or committee';
+  document.querySelectorAll('[data-alt-ar]').forEach(i=>{i.alt = l==='ar' ? i.dataset.altAr : i.dataset.altEn;});
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+let saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+setLang(saved==='en'?'en':'ar');
+document.getElementById('langBtn').addEventListener('click',()=>setLang(document.documentElement.lang==='ar'?'en':'ar'));
+
+document.getElementById('reportForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok=['where','desc','ph'].every(id=>document.getElementById(id).value.trim());
+  document.getElementById('err').style.display = ok?'none':'block';
+  if(!ok) return;
+  const ref='CH-'+Date.now().toString().slice(-6);
+  const c=document.getElementById('confirm');
+  c.innerHTML=D(`تم استلام البلاغ. رقم المتابعة: <b dir="ltr">${ref}</b>. (نموذج تجريبي: لم يُرسَل فعلياً)`,`Report received. Your tracking number is <b>${ref}</b>. (Prototype: nothing was actually sent.)`);
+  c.classList.add('show');
+  e.target.querySelectorAll('input,textarea').forEach(i=>i.value='');
+});
+
+{
+const cv=document.getElementById('snow'), cx=cv.getContext('2d'), btn=document.getElementById('snowBtn');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,flakes=[],raf=0,last=0,on=false;
+function mk(anyY){const r=Math.random()*2.6+0.8;return{x:Math.random()*W,y:anyY?Math.random()*H:-6,r,v:r*0.35+0.3,s:Math.random()*6.283,w:Math.random()*0.6+0.2,a:Math.random()*0.45+0.55};}
+function size(){
+  const dpr=Math.min(window.devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
+  cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  cx.fillStyle='#FFFFFF'; cx.strokeStyle='rgba(47,91,72,.28)'; cx.lineWidth=.6;
+  const n=Math.round(Math.min(160,W*H/9000));
+  while(flakes.length<n) flakes.push(mk(true)); flakes.length=n;
+}
+function tick(t){
+  const dt=last?Math.min(50,t-last)/16.7:1; last=t;
+  cx.clearRect(0,0,W,H);
+  for(const f of flakes){
+    f.y+=f.v*dt; f.s+=0.02*dt; f.x+=Math.sin(f.s)*f.w*dt;
+    if(f.y>H+6) Object.assign(f,mk(false));
+    if(f.x>W+6) f.x=-6; else if(f.x<-6) f.x=W+6;
+    cx.globalAlpha=f.a; cx.beginPath(); cx.arc(f.x,f.y,f.r,0,6.283); cx.fill(); cx.stroke();
+  }
+  raf=requestAnimationFrame(tick);
+}
+function setSnow(v){
+  on=v; btn.setAttribute('aria-pressed',v); cancelAnimationFrame(raf); last=0;
+  if(v){cv.style.display='block'; raf=requestAnimationFrame(tick);} else {cx.clearRect(0,0,W,H); cv.style.display='none';}
+  try{localStorage.setItem('snow',v?'1':'0')}catch(e){}
+}
+let pref=null; try{pref=localStorage.getItem('snow')}catch(e){}
+size(); addEventListener('resize',size);
+btn.addEventListener('click',()=>setSnow(!on));
+setSnow(pref===null ? !reduce : pref==='1');
+}
+{
+const tt=document.getElementById('toTop');
+addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>innerHeight),{passive:true});
+}
+</script>
+</body>
+</html>
