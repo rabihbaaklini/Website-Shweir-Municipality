@@ -838,7 +838,9 @@ const guide = {
     [D('فورست روز','Forest Rose'), D('مقهى على مدرّجات بين الشوير وعين السنديانة يطلّ على الوادي الحرجي. معروف بالكروفل والعصائر الطازجة.','Terraced café between Choueir and Ain El Sindianeh overlooking the forested valley. Known for croffles and fresh smoothies.'), D('مقهى · إطلالة على الغابة','Café · Forest view')],
     [D('بيتستوب كوفي شوب','PitStop Coffee Shop'), D('مقهى هادئ على طريق بولونيا: إسبريسو وكرواسان طازج وجوّ مناسب للعمل.','A relaxed coffee spot on Bologna Road: good espresso, fresh croissants and room to work.'), D('مقهى · مناسب للعمل','Café · Work-friendly')],
     [D('جورجيو بيتزا هاوس','Giorgio’s Pizza House'), D('بيتزا سخية الحشوة على الطريق العام، مع تراس في حديقة مسقوفة لأمسيات الصيف.','Generously topped pizza on the main road, with a covered garden terrace for summer evenings.'), D('إيطالي · حديقة','Italian · Garden terrace')],
-    [D('برطاطا','Bartata'), D('بطاطا مشوية وبرغر بلا تكلّف مع إطلالة رائعة. خذ معك غطاءً لأمسيات التراس الباردة.','No-frills baked potatoes and burgers with a great view. Bring a blanket for cool evenings on the terrace.'), D('خفيف · إطلالة','Casual · Great view')]
+    [D('برطاطا','Bartata'), D('بطاطا مشوية وبرغر بلا تكلّف مع إطلالة رائعة. خذ معك غطاءً لأمسيات التراس الباردة.','No-frills baked potatoes and burgers with a great view. Bring a blanket for cool evenings on the terrace.'), D('خفيف · إطلالة','Casual · Great view')],
+    [D('أبو سليم','Abou Salim'), D('مطعم في ضهور الشوير شعاره «صار في بيناتنا خبز و ملح»: أكل في المطعم، سفري وتوصيل. هاتف ٠٤ ٣٩٣ ٣٩٨.','A Dhour Shweir restaurant whose motto is “now we’ve shared bread and salt”: dine in, takeaway and delivery. Tel. 04 393 398.'), D('في المطعم · سفري · توصيل','Dine in · Takeaway · Delivery')],
+    [D('شيفز سي فود','Sheev’s Seafood'), D('مطعم سمك وثمار بحر في الساحة العامة لضهور الشوير. هاتف ٠٣ ١٢٣ ٤٧٩.','Fish and seafood restaurant on the main square of Dhour Choueir. Tel. 03 123 479.'), D('سمك وثمار بحر · الساحة','Seafood · Main square')]
   ]},
   hike:{l:D('مسارات المشي','Hiking trails'), items:[
     [D('درج الكنيسة وحلقة الغابة','Church Stairs and Forest Loop'), D('يبدأ من الدرج بجانب كنيسة ضهور الشوير ومعلَّم بالأزرق طوال الطريق، بين دروب الصنوبر وأدراج البلدة القديمة.','Starts at the stairs beside Dhour Choueir’s church, blue-marked all the way, through pine track and old village stairways.'), D('سهل · للعائلات','Easy · Family pick')],
@@ -859,7 +861,7 @@ const guide = {
     [D('معارض المركز الثقافي','Community centre exhibitions'), D('مكتبة المركز الثقافي في الشوير تضم مراجع للأبحاث وتستضيف معارض دورية مفتوحة للجميع.','The Shweir community centre library holds research material and hosts regular exhibitions open to all.'), D('على مدار السنة','All year')]
   ]}
 };
-const mapQ = {'Al Sad Restaurant':'33.9108125,35.7191875','Karket el Haj':'33.9130625,35.7104375','Bartata':'33.9130621,35.7093938','Forest Rose':'33.9119375,35.7145625','The Butcher’s Crib':'33.9093428,35.7034699','Giorgio’s Pizza House':'33.9107631,35.705922','PitStop Coffee Shop':'33.9066025,35.712975','Church Stairs and Forest Loop':'33.9116987,35.7125418'};
+const mapQ = {'Al Sad Restaurant':'33.9108125,35.7191875','Karket el Haj':'33.9130625,35.7104375','Bartata':'33.9130621,35.7093938','Sheev’s Seafood':'WP75%2B6VW%20Choueir','Forest Rose':'33.9119375,35.7145625','The Butcher’s Crib':'33.9093428,35.7034699','Giorgio’s Pizza House':'33.9107631,35.705922','PitStop Coffee Shop':'33.9066025,35.712975','Church Stairs and Forest Loop':'33.9116987,35.7125418'};
 const mapBtn = t => { const k=Object.keys(mapQ).find(n=>t.includes('<span lang="en">'+n+'</span>')); return k ? `<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=${mapQ[k]}" target="_blank" rel="noopener">${D('الخريطة','Map')} ↗</a>` : ''; };
 const vtabs = document.getElementById('vtabs'), vcards = document.getElementById('vcards');
 function showGuide(k){
