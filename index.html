@@ -215,12 +215,7 @@ footer details.versions li b{font-weight:600;color:#EBC27A}
 /* v1.32 weather (liquid glass) + parallax */
 .hero-grid{display:grid;gap:32px;align-items:center}
 @media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:48px}.hero .wrap.hero-grid{padding-block:48px 190px}}
-.hero-glow{position:absolute;inset:0;pointer-events:none;will-change:transform}
-.hero-glow i{position:absolute;border-radius:50%;filter:blur(46px)}
-.hero-glow i:nth-child(1){width:340px;height:340px;inset-inline-end:4%;top:6%;background:rgba(235,194,122,.42)}
-.hero-glow i:nth-child(2){width:280px;height:280px;inset-inline-end:22%;top:38%;background:rgba(127,160,138,.55)}
-.hero-glow i:nth-child(3){width:220px;height:220px;inset-inline-start:8%;top:-8%;background:rgba(120,190,200,.28)}
-.hero-text,.wx,.ridge g{will-change:transform}
+.hero-text,.wx{will-change:transform}
 .wx{position:relative;isolation:isolate;overflow:hidden;color:#fff;border-radius:28px;padding:20px 20px 14px;
   background:linear-gradient(140deg,rgba(255,255,255,.24),rgba(255,255,255,.07) 55%,rgba(255,255,255,.12));
   -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
@@ -248,7 +243,7 @@ footer details.versions li b{font-weight:600;color:#EBC27A}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.wx{background:rgba(20,48,42,.82)}}
 @media (max-width:899px){.wx{max-width:440px}}
 .lead-story .cover{will-change:transform}
-@media (prefers-reduced-motion:reduce){.hero-text,.wx,.ridge g,.hero-glow,.lead-story .cover{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.hero-text,.wx,.lead-story .cover{transform:none!important}}
 /* v1.8 council cards */
 .csearch{margin:0 0 14px}
 .csearch input{width:100%;max-width:420px;font:inherit;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--text)}
@@ -437,7 +432,6 @@ section.social > .wrap > h2{color:#fff}
 
 <main id="top">
   <section class="hero">
-    <div class="hero-glow" data-speed=".45" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap hero-grid">
      <div class="hero-text" data-speed=".22" data-fade="1">
       <h1><span lang="ar">الشوير وعين السنديانة</span><span lang="en">Choueir &amp; Ain El Sindianeh</span></h1>
@@ -455,18 +449,14 @@ section.social > .wrap > h2{color:#fff}
      </aside>
     </div>
     <svg class="ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-      <g data-speed=".3">
       <path d="M0 150 C160 90 260 120 380 70 S620 40 760 95 S1020 60 1160 30 S1360 80 1440 60 V220 H0Z" fill="#14302A" opacity=".45"/>
       <path d="M0 150 C160 90 260 120 380 70 S620 40 760 95 S1020 60 1160 30 S1360 80 1440 60" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-      </g>
-      <g data-speed=".15">
       <path d="M0 185 C200 140 330 170 470 125 S760 150 900 120 S1200 140 1300 110 S1420 130 1440 125 V220 H0Z" fill="#14302A" opacity=".75"/>
       <g fill="#7FA08A" opacity=".7">
         <path d="M120 175 l14 -40 l14 40z"/><path d="M142 178 l10 -28 l10 28z"/>
         <path d="M560 160 l16 -46 l16 46z"/><path d="M588 166 l11 -30 l11 30z"/>
         <path d="M1010 150 l15 -44 l15 44z"/><path d="M1036 156 l10 -30 l10 30z"/>
         <path d="M1290 140 l13 -38 l13 38z"/>
-      </g>
       </g>
       <path d="M0 220 V205 C300 190 600 200 900 195 S1300 200 1440 196 V220Z" style="fill:var(--stone)"/>
     </svg>
