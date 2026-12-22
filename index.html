@@ -211,6 +211,14 @@ footer details.versions li b{font-weight:600;color:#EBC27A}
 .xmas{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(235,194,122,.55);color:#F6E7C8;border-radius:999px;padding:6px 18px;font-family:var(--display);font-size:1.05rem}
 .xmas .star{color:#EBC27A;font-size:1.1rem}
 #snowBtn[aria-pressed="true"]{border-color:#EBC27A}
+/* v1.35 language switcher: both languages shown, current one highlighted */
+.langsw{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.35);border-radius:999px;flex:none}
+html body .langsw button[lang]{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:34px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--hero-text);font:inherit;font-size:.9rem;line-height:1;cursor:pointer}
+html body .langsw button[aria-pressed="true"]{background:var(--hero-text);color:var(--pine-ink);font-weight:600;cursor:default}
+html body .langsw button[aria-pressed="false"]:hover{background:rgba(255,255,255,.12)}
+.langsw button:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+.langsw .short{display:none}
+@media (max-width:820px){.langsw .full{display:none}.langsw .short{display:inline}}
 #snowBtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 /* v1.32 weather (liquid glass) + parallax */
 .hero-grid{display:grid;gap:32px;align-items:center}
@@ -426,7 +434,10 @@ section.social > .wrap > h2{color:#fff}
       <a href="#report"><span lang="ar">تقديم شكوى</span><span lang="en">Report a problem</span></a>
     </nav>
     <button class="lang" id="snowBtn" type="button" aria-pressed="true"><span aria-hidden="true">❄</span><span class="lbl"> <span lang="ar">الثلج</span><span lang="en">Snow</span></span></button>
-    <button class="lang" id="langBtn" type="button"><span lang="ar">English</span><span lang="en">العربية</span></button>
+    <div class="langsw" id="langSw" role="group" aria-label="اللغة / Language">
+      <button type="button" data-l="ar" lang="ar" dir="rtl" aria-pressed="true">عربي</button>
+      <button type="button" data-l="en" lang="en" dir="ltr" aria-pressed="false"><span class="full">English</span><span class="short" aria-hidden="true">EN</span></button>
+    </div>
   </div>
 </header>
 
@@ -893,13 +904,14 @@ function setLang(l){
   const h=document.documentElement;
   h.lang=l; h.dir = l==='ar'?'rtl':'ltr';
   fillCats(l);
+  document.querySelectorAll('#langSw button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.l===l)));
   document.getElementById('cq').placeholder = l==='ar' ? 'ابحث عن عضو أو لجنة' : 'Search a member or committee';
   document.querySelectorAll('[data-alt-ar]').forEach(i=>{i.alt = l==='ar' ? i.dataset.altAr : i.dataset.altEn;});
   try{localStorage.setItem('lang',l)}catch(e){}
 }
 let saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
 setLang(saved==='en'?'en':'ar');
-document.getElementById('langBtn').addEventListener('click',()=>setLang(document.documentElement.lang==='ar'?'en':'ar'));
+document.getElementById('langSw').addEventListener('click',e=>{const b=e.target.closest('button[data-l]'); if(b) setLang(b.dataset.l);});
 
 document.getElementById('reportForm').addEventListener('submit',e=>{
   e.preventDefault();
