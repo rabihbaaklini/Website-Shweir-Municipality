@@ -211,7 +211,44 @@ footer details.versions li b{font-weight:600;color:#EBC27A}
 .xmas{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:rgba(255,255,255,.08);border:1px solid rgba(235,194,122,.55);color:#F6E7C8;border-radius:999px;padding:6px 18px;font-family:var(--display);font-size:1.05rem}
 .xmas .star{color:#EBC27A;font-size:1.1rem}
 #snowBtn[aria-pressed="true"]{border-color:#EBC27A}
-@media (max-width:820px){#snowBtn .lbl{display:none}}
+#snowBtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+/* v1.32 weather (liquid glass) + parallax */
+.hero-grid{display:grid;gap:32px;align-items:center}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:48px}.hero .wrap.hero-grid{padding-block:48px 190px}}
+.hero-glow{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.hero-glow i{position:absolute;border-radius:50%;filter:blur(46px)}
+.hero-glow i:nth-child(1){width:340px;height:340px;inset-inline-end:4%;top:6%;background:rgba(235,194,122,.42)}
+.hero-glow i:nth-child(2){width:280px;height:280px;inset-inline-end:22%;top:38%;background:rgba(127,160,138,.55)}
+.hero-glow i:nth-child(3){width:220px;height:220px;inset-inline-start:8%;top:-8%;background:rgba(120,190,200,.28)}
+.hero-text,.wx,.ridge g{will-change:transform}
+.wx{position:relative;isolation:isolate;overflow:hidden;color:#fff;border-radius:28px;padding:20px 20px 14px;
+  background:linear-gradient(140deg,rgba(255,255,255,.24),rgba(255,255,255,.07) 55%,rgba(255,255,255,.12));
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 24px rgba(255,255,255,.06),0 24px 60px rgba(6,22,16,.38)}
+.wx::before{content:"";position:absolute;z-index:-1;inset:-45% -25% auto auto;width:75%;height:95%;background:radial-gradient(closest-side,rgba(255,255,255,.38),rgba(255,255,255,0));pointer-events:none}
+.wx::after{content:"";position:absolute;z-index:-1;inset:auto auto -40% -20%;width:70%;height:70%;background:radial-gradient(closest-side,rgba(235,194,122,.22),rgba(235,194,122,0));pointer-events:none}
+.wx-title{font-family:var(--display);font-size:1.15rem;font-weight:700}
+.wx-sub{font-size:.82rem;opacity:.8}
+.wx-now{display:flex;align-items:center;gap:14px;margin:14px 0 12px;min-height:84px}
+.wx-now svg{width:72px;height:72px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
+.wx-temp{font-family:var(--display);font-size:3.2rem;font-weight:700;line-height:1}
+.wx-desc{font-size:.95rem;opacity:.95}
+.wx-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.wx-meta>span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 10px;font-size:.8rem}
+.wx-days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wx-days li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:.8rem}
+.wx-days svg{width:30px;height:30px}
+.wx-days b{font-weight:600}
+.wx-days .lo{opacity:.7}
+.wx-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:.78rem}
+.wx-foot a{color:#fff;opacity:.9;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.wx-foot span{opacity:.7}
+.wx-load{opacity:.85;font-size:.95rem}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.wx{background:rgba(20,48,42,.82)}}
+@media (max-width:899px){.wx{max-width:440px}}
+.lead-story .cover{will-change:transform}
+@media (prefers-reduced-motion:reduce){.hero-text,.wx,.ridge g,.hero-glow,.lead-story .cover{transform:none!important}}
 /* v1.8 council cards */
 .csearch{margin:0 0 14px}
 .csearch input{width:100%;max-width:420px;font:inherit;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--text)}
@@ -400,21 +437,36 @@ section.social > .wrap > h2{color:#fff}
 
 <main id="top">
   <section class="hero">
-    <div class="wrap">
+    <div class="hero-glow" data-speed=".45" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap hero-grid">
+     <div class="hero-text" data-speed=".22" data-fade="1">
       <h1><span lang="ar">الشوير وعين السنديانة</span><span lang="en">Choueir &amp; Ain El Sindianeh</span></h1>
       <p><span lang="ar">الموقع الرسمي للبلدية: معاملاتك، أخبار البلدة، والمجلس البلدي في مكان واحد.</span><span lang="en">The municipality’s official site: your paperwork, town news and the municipal council in one place.</span></p>
       <div class="alt"><span lang="ar">قضاء المتن · جبل لبنان</span><span lang="en">Matn District, Mount Lebanon</span></div>
       <div class="xmas"><span class="star" aria-hidden="true">★</span><span lang="ar">ميلاد مجيد وعام سعيد</span><span lang="en">Merry Christmas and a happy new year</span></div>
+     </div>
+     <aside class="wx" id="wx" data-speed=".1" aria-labelledby="wxT">
+      <div class="wx-title" id="wxT"><span lang="ar">الطقس في ضهور الشوير</span><span lang="en">Weather in Dhour El Choueir</span></div>
+      <div class="wx-sub"><span lang="ar">على ارتفاع ١٢٠٠ م · توقعات Yr</span><span lang="en">At 1,200 m · Yr forecast</span></div>
+      <div class="wx-now" id="wxNow" aria-live="polite"><div class="wx-load"><span lang="ar">جارٍ تحميل الطقس…</span><span lang="en">Loading the weather…</span></div></div>
+      <div class="wx-meta" id="wxMeta"></div>
+      <ol class="wx-days" id="wxDays"></ol>
+      <div class="wx-foot"><a href="https://www.yr.no/en/forecast/daily-table/33.911,%2035.712" target="_blank" rel="noopener"><span lang="ar">التوقعات الكاملة على Yr ↗</span><span lang="en">Full forecast on Yr ↗</span></a><span><span lang="ar">البيانات: MET Norway</span><span lang="en">Data: MET Norway</span></span></div>
+     </aside>
     </div>
     <svg class="ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <g data-speed=".3">
       <path d="M0 150 C160 90 260 120 380 70 S620 40 760 95 S1020 60 1160 30 S1360 80 1440 60 V220 H0Z" fill="#14302A" opacity=".45"/>
       <path d="M0 150 C160 90 260 120 380 70 S620 40 760 95 S1020 60 1160 30 S1360 80 1440 60" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <g data-speed=".15">
       <path d="M0 185 C200 140 330 170 470 125 S760 150 900 120 S1200 140 1300 110 S1420 130 1440 125 V220 H0Z" fill="#14302A" opacity=".75"/>
       <g fill="#7FA08A" opacity=".7">
         <path d="M120 175 l14 -40 l14 40z"/><path d="M142 178 l10 -28 l10 28z"/>
         <path d="M560 160 l16 -46 l16 46z"/><path d="M588 166 l11 -30 l11 30z"/>
         <path d="M1010 150 l15 -44 l15 44z"/><path d="M1036 156 l10 -30 l10 30z"/>
         <path d="M1290 140 l13 -38 l13 38z"/>
+      </g>
       </g>
       <path d="M0 220 V205 C300 190 600 200 900 195 S1300 200 1440 196 V220Z" style="fill:var(--stone)"/>
     </svg>
@@ -675,7 +727,7 @@ const news = [
 ];
 document.getElementById('newsWrap').innerHTML =
   `<article class="lead-story feature">
-     <img class="cover" src="news/concert-01-t.jpg" srcset="news/concert-01-t.jpg 640w, news/concert-01.jpg 1600w" sizes="(max-width:820px) 100vw, 620px" alt="" width="640" height="426">
+     <img class="cover" data-speed=".05" data-par="img" src="news/concert-01-t.jpg" srcset="news/concert-01-t.jpg 640w, news/concert-01.jpg 1600w" sizes="(max-width:820px) 100vw, 620px" alt="" width="640" height="426">
      <div class="lead-body">
        <time datetime="2026-12-17">${D('١٧ كانون الأول ٢٠٢٦','17 December 2026')}</time>
        <h3>${D('الميلاد وأوركسترا الشباب في ضهور الشوير برعاية بو صعب','Christmas with the Youth Orchestra in Dhour Choueir')}</h3>
@@ -901,6 +953,97 @@ let pref=null; try{pref=localStorage.getItem('snow')}catch(e){}
 size(); addEventListener('resize',size);
 btn.addEventListener('click',()=>setSnow(!on));
 setSnow(pref===null ? !reduce : pref==='1');
+}
+{
+/* v1.32 weather from Yr / MET Norway (locationforecast 2.0) */
+const LAT=33.911, LON=35.712, ALT=1200, KEY='wx-v1', TTL=3*3600e3;
+const nfAr=new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0}), nfEn=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});
+const B=(ar,en)=>`<span lang="ar">${ar}</span><span lang="en">${en}</span>`;
+const N=(v,u='',ua=u)=>B(nfAr.format(v)+ua,nfEn.format(v)+u);
+const ico={
+ sun:'<circle cx="24" cy="24" r="8" fill="#FFD36B" stroke="none"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M11.3 36.7l3.5-3.5M33.2 14.8l3.5-3.5" stroke="#FFD36B"/>',
+ moon:'<path d="M30 9a15 15 0 1 0 9 26A13 13 0 0 1 30 9z" fill="#F4F1E6" stroke="none"/>',
+ cloud:'<path d="M15 36h20a8 8 0 0 0 0-16 11 11 0 0 0-21 2 7 7 0 0 0 1 14z" fill="#fff" stroke="none"/>',
+ rain:'<path d="M18 40l-2 4M25 40l-2 4M32 40l-2 4" stroke="#BFE3FF"/>',
+ snow:'<path d="M18 41h.01M25 43h.01M32 41h.01" stroke="#fff" stroke-width="4"/>',
+ bolt:'<path d="M25 36l-4 7h5l-3 5" stroke="#FFD36B"/>',
+ fog:'<path d="M10 30h28M13 36h22M16 42h16" stroke="#fff"/>'
+};
+function svg(code){
+ const c=(code||'').split('_')[0], night=/_night/.test(code||'');
+ const sky=night?ico.moon:ico.sun, cloudUp='<g transform="translate(4 2) scale(.82)">'+ico.cloud+'</g>';
+ let s;
+ if(c==='clearsky') s=sky;
+ else if(c==='fair') s='<g transform="translate(-6 -6) scale(.8)">'+sky+'</g><g transform="translate(10 8) scale(.7)">'+ico.cloud+'</g>';
+ else if(c==='partlycloudy') s='<g transform="translate(-8 -8) scale(.85)">'+sky+'</g>'+cloudUp;
+ else if(c==='cloudy') s=ico.cloud;
+ else if(c==='fog') s=ico.fog;
+ else { s=cloudUp.replace('translate(4 2)','translate(4 -4)');
+   if(/thunder/.test(c)) s+=ico.bolt; if(/snow|sleet/.test(c)) s+=ico.snow; if(/rain|sleet/.test(c)) s+=ico.rain; }
+ return `<svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">${s}</svg>`;
+}
+function label(code){
+ const c=(code||'').split('_')[0];
+ const m=[['thunder','عواصف رعدية','Thunder'],['heavysnow','ثلوج كثيفة','Heavy snow'],['snow','ثلوج','Snow'],['sleet','مطر وثلج','Sleet'],['heavyrain','أمطار غزيرة','Heavy rain'],['lightrain','أمطار خفيفة','Light rain'],['rain','أمطار','Rain'],['fog','ضباب','Fog'],['clearsky','صافٍ','Clear sky'],['fair','صحو','Fair'],['partlycloudy','غائم جزئياً','Partly cloudy'],['cloudy','غائم','Cloudy']];
+ const f=m.find(x=>c.includes(x[0]))||['','—','—']; return B(f[1],f[2]);
+}
+const dkey=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Beirut',year:'numeric',month:'2-digit',day:'2-digit'});
+const dAr=new Intl.DateTimeFormat('ar-LB',{timeZone:'Asia/Beirut',weekday:'short'}), dEn=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Beirut',weekday:'short'});
+const hr=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Beirut',hour:'2-digit',hourCycle:'h23'});
+function render(j){
+ const ts=j.properties.timeseries, now=Date.now();
+ let cur=ts[0]; for(const t of ts){ if(Date.parse(t.time)<=now) cur=t; else break; }
+ const d=cur.data, i=d.instant.details, nx=d.next_1_hours||d.next_6_hours||{};
+ const code=nx.summary&&nx.summary.symbol_code, pr=(nx.details&&nx.details.precipitation_amount)||0;
+ document.getElementById('wxNow').innerHTML=svg(code)+`<div><div class="wx-temp">${N(Math.round(i.air_temperature),'°')}</div><div class="wx-desc">${label(code)}</div></div>`;
+ document.getElementById('wxMeta').innerHTML=
+   `<span>${B('الرياح ','Wind ')}${N(Math.round(i.wind_speed*3.6),' km/h',' كم/س')}</span>`+
+   `<span>${B('الرطوبة ','Humidity ')}${N(Math.round(i.relative_humidity),'%','٪')}</span>`+
+   `<span>${B('الأمطار ','Rain ')}${B(new Intl.NumberFormat('ar-EG',{maximumFractionDigits:1}).format(pr)+' مم',new Intl.NumberFormat('en-GB',{maximumFractionDigits:1}).format(pr)+' mm')}</span>`;
+ const days={}, order=[];
+ for(const t of ts){
+   const k=dkey.format(new Date(t.time)); if(!days[k]){days[k]={hi:-99,lo:99,code:null,best:99,t:t.time};order.push(k);}
+   const D_=days[k], T=t.data.instant.details.air_temperature; D_.hi=Math.max(D_.hi,T); D_.lo=Math.min(D_.lo,T);
+   const s6=t.data.next_6_hours; if(s6){ const h=+hr.format(new Date(t.time)); const dist=Math.abs(h-12); if(dist<D_.best){D_.best=dist;D_.code=s6.summary.symbol_code;} }
+ }
+ const list=order.filter(k=>days[k].code).slice(0,5);
+ document.getElementById('wxDays').innerHTML=list.map((k,n)=>{const x=days[k],dt=new Date(x.t);
+   return `<li><span>${n===0?B('اليوم','Today'):B(dAr.format(dt),dEn.format(dt))}</span>${svg(x.code)}<b>${N(Math.round(x.hi),'°')}</b><span class="lo">${N(Math.round(x.lo),'°')}</span></li>`;}).join('');
+}
+function fail(){
+ document.getElementById('wxNow').innerHTML='<div class="wx-load">'+B('تعذّر تحميل الطقس الآن. افتح التوقعات الكاملة على Yr.','The weather could not load right now. Open the full forecast on Yr.')+'</div>';
+}
+let cache=null; try{cache=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(cache&&Date.now()-cache.at<TTL&&cache.j){ try{render(cache.j)}catch(e){fail()} }
+else fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${LAT}&lon=${LON}&altitude=${ALT}`)
+  .then(r=>{if(!r.ok) throw r.status; return r.json()})
+  .then(j=>{render(j); try{localStorage.setItem(KEY,JSON.stringify({at:Date.now(),j}))}catch(e){}})
+  .catch(()=>{ if(cache&&cache.j){try{render(cache.j);return}catch(e){}} fail(); });
+}
+{
+/* v1.32 parallax */
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const els=[...document.querySelectorAll('[data-speed]')];
+let busy=false;
+function apply(){
+  busy=false; const y=scrollY, vh=innerHeight;
+  for(const e of els){
+    if(rm.matches){ e.style.transform=''; e.style.opacity=''; continue; }
+    const sp=+e.dataset.speed;
+    if(e.dataset.par==='img'){
+      const r=e.parentElement.getBoundingClientRect(); if(r.bottom<-50||r.top>vh+50) continue;
+      e.style.transform=`translateY(${((r.top+r.height/2)-vh/2)*sp}px) scale(1.15)`; continue;
+    }
+    if(y>vh*1.6) continue;
+    const k=e.ownerSVGElement? 1440/(e.ownerSVGElement.clientWidth||1440) : 1;
+    e.style.transform=`translate3d(0,${(y*sp*k).toFixed(1)}px,0)`;
+    if(e.dataset.fade) e.style.opacity=Math.max(0,1-y/(vh*.85)).toFixed(3);
+  }
+}
+const req=()=>{ if(!busy){busy=true; requestAnimationFrame(apply);} };
+addEventListener('scroll',req,{passive:true}); addEventListener('resize',req);
+if(rm.addEventListener) rm.addEventListener('change',apply);
+apply();
 }
 {
 const tt=document.getElementById('toTop');
