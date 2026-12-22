@@ -519,11 +519,11 @@ section.social > .wrap > h2{color:#fff}
      </div>
      <aside class="wx" id="wx" data-speed=".1" aria-labelledby="wxT">
       <div class="wx-title" id="wxT"><span lang="ar">الطقس في ضهور الشوير</span><span lang="en">Weather in Dhour El Choueir</span></div>
-      <div class="wx-sub"><span lang="ar">على ارتفاع ١٢٠٠ م · توقعات Yr</span><span lang="en">At 1,200 m · Yr forecast</span></div>
+      <div class="wx-sub"><span lang="ar">توقعات Yr لضهور الشوير · ١٢٧٠ م</span><span lang="en">Yr forecast for Dhoûr ech Choueïr · 1,270 m</span></div>
       <div class="wx-now" id="wxNow" aria-live="polite"><div class="wx-load"><span lang="ar">جارٍ تحميل الطقس…</span><span lang="en">Loading the weather…</span></div></div>
       <div class="wx-meta" id="wxMeta"></div>
       <ol class="wx-days" id="wxDays"></ol>
-      <div class="wx-foot"><a href="https://www.yr.no/en/forecast/daily-table/33.911,%2035.712" target="_blank" rel="noopener"><span lang="ar">التوقعات الكاملة على Yr ↗</span><span lang="en">Full forecast on Yr ↗</span></a><span><span lang="ar">البيانات: MET Norway</span><span lang="en">Data: MET Norway</span></span></div>
+      <div class="wx-foot"><a href="https://www.yr.no/en/forecast/daily-table/2-275447/Lebanon/Mohafazat%20Mont-Liban/Dho%C3%BBr%20ech%20Choue%C3%AFr" target="_blank" rel="noopener"><span lang="ar">التوقعات الكاملة على Yr ↗</span><span lang="en">Full forecast on Yr ↗</span></a><span><span lang="ar">البيانات: MET Norway</span><span lang="en">Data: MET Norway</span></span></div>
      </aside>
     </div>
     <svg class="ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
@@ -1027,7 +1027,7 @@ setSnow(pref===null ? !reduce : pref==='1');
 }
 {
 /* v1.32 weather from Yr / MET Norway (locationforecast 2.0) */
-const LAT=33.911, LON=35.712, ALT=1200, KEY='wx-v1', TTL=3*3600e3;
+const LAT=33.9044, LON=35.72, ALT=1270, KEY='wx-v2', TTL=3*3600e3;
 const nfAr=new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0}), nfEn=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});
 const B=(ar,en)=>`<span lang="ar">${ar}</span><span lang="en">${en}</span>`;
 const N=(v,u='',ua=u)=>B(nfAr.format(v)+ua,nfEn.format(v)+u);
